@@ -70,6 +70,7 @@ software, with a terminal interface and Ableton Link. More on
 [andrewclaes.net/livepy.html](https://andrewclaes.net/livepy.html).
 
 LivePy is a part of Creative Data Console DOI: [10.5281/zenodo.25634791](https://doi.org/10.5281/zenodo.25634791).
+Related paper on counterpoint functions: [10.5281/zenodo.25637848](https://doi.org/10.5281/zenodo.25637848)
 
 This software is carefully coded with the assistance of Claude (model: Claude Opus 5.6), made by
 [Anthropic](https://www.anthropic.com).
