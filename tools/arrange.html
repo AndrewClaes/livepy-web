@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arrange the editors - LivePy</title>
+<!-- The window of tools/arrange.py: a bar, and the real page in a frame of the chosen screen size. The
+     knobs' order, boxes and names live in the frame's LIVEPY.sounds; after a change the editor is drawn
+     again from it by the page's own code (patches.describe(), panel.draw()), so what you see is real. -->
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr);background:#050a07;color:#d8ffe6;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace}
+header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 14px;background:#0b1a10;border-bottom:1px solid #1d6b3a}
+button,select{font:inherit;color:inherit;background:#07120b;border:1px solid #1d6b3a;border-radius:3px;min-height:32px;padding:0 10px;cursor:pointer}
+button:hover:enabled,select:hover{border-color:#39ff7a}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid #3ee6ff}
+#save:enabled{background:#39ff7a;color:#050a07;font-weight:700}
+#fit{padding:3px 8px;border-radius:3px;border:1px solid currentColor;color:#39ff7a}#fit.no{color:#ffb02e}
+#say{flex-basis:100%;margin:0;color:#7cc498;min-height:1.4em}#say.bad{color:#ff6b82}
+#room{overflow:hidden;position:relative}iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0}
+</style>
+</head>
+<body>
+<header>
+  <label>Editor <select id="editor"></select></label>
+  <label>Showing <select id="variant"></select></label>
+  <label>Screen <select id="screen"><option>1366x768</option><option selected>1440x790</option><option>1920x970</option></select></label>
+  <span id="fit" role="status"></span>
+  <button id="undo" disabled>Undo</button>
+  <button id="save" disabled>Save</button>
+  <p id="say" role="status"></p>
+</header>
+<div id="room"><iframe id="page" src="/page.html" title="The page"></iframe></div>
+<script>
+const $ = id => document.getElementById(id), frame = $("page");
+const HOW = "Drag a knob to another place or box, drag a box by its title. Double-click a name to change it. Click a knob, then ← → moves it.";
+// what a knob's editor can show: some knobs are only there with an engine, with grains or with samples
+const EDITORS = {
+  midi: ["Synths (midi to midi4)", "engine", ["Analog", "FM", "Organ", "Sampler"]], drums: ["Drums", "folder", ["synth", "Tones"]],
+  smp: ["smp", "grains", ["On", "Off"]], brk: ["brk"], delay: ["Delay"], reverb: ["Reverb"], master: ["Master"],
+};
+const NEW = "\u0000new";
+let win, doc, panel, patches, table, stamp, saved, undo = [], selected = null, drag = null;
+
+const say = (text = HOW, bad = false) => { $("say").textContent = text; $("say").className = bad ? "bad" : ""; };
+const typeOf = device => patches.devices[device].type;
+const lists = () => { const t = table[typeOf(panel.device)]; return { params: t.params, ...(t.kit ? { kit: t.kit } : {}) }; };
+const layout = () => Object.fromEntries(Object.entries(table).filter(([type]) => type !== "mixer").map(([type, t]) =>
+  [type, Object.fromEntries(["params", "kit"].filter(k => t[k]).map(k => [k, t[k].map(p => [p.id, p.name, p.group])]))]));
+const put = rows => {                      // a layout back into the table
+  for (const [type, parts] of Object.entries(rows)) for (const [key, list] of Object.entries(parts)) {
+    const known = Object.fromEntries(table[type][key].map(p => [p.id, p]));
+    table[type][key].splice(0, Infinity, ...list.map(([id, name, group]) => Object.assign(known[id], { name, group })));
+  }
+};
+
+/* Every change goes through here. It may refuse: then it returns the reason as text. */
+function change(what) {
+  const before = layout(), refused = what();
+  if (typeof refused === "string") { put(before); draw(); return say(refused, true); }
+  for (const list of Object.values(lists())) {       // the knobs of a box stay together, boxes in order of their first knob
+    const boxes = [...new Set(list.map(p => p.group))];
+    list.sort((a, b) => boxes.indexOf(a.group) - boxes.indexOf(b.group));
+  }
+  if (JSON.stringify(before) !== JSON.stringify(layout())) undo.push(before);
+  say();
+  draw();
+}
+
+function draw() {
+  patches.describe();
+  panel.draw();
+  show();
+}
+
+function setVariant(device, value) {       // only for looking: not stored, no sound
+  const [, param] = EDITORS[device];
+  if (!param) return;
+  const { hand } = patches.devices[device];
+  for (const id of Object.keys(hand)) if (id === param || (device === "drums" && id.endsWith("." + param))) hand[id] = value;
+}
+
+function show() {
+  setVariant(panel.device, $("variant").value);
+  panel.refresh();
+  mark();
+  const changed = JSON.stringify(layout()) !== saved;
+  $("save").disabled = !changed;
+  $("undo").disabled = !undo.length;
+  fits();
+}
+
+/* Does this editor fit without scrolling, in all its variants, on both laptop sizes? */
+function fits() {
+  const box = doc.getElementById("sound"), size = [frame.style.width, frame.style.height], problems = [];
+  const [, , variants = [""]] = EDITORS[panel.device];
+  for (const screen of ["1366x768", "1440x790"]) {
+    [frame.style.width, frame.style.height] = screen.split("x").map(n => n + "px");
+    for (const v of variants) {
+      setVariant(panel.device, v);
+      panel.refresh();
+      const over = box.scrollHeight - box.clientHeight;
+      if (over > 0) problems.push(`${screen}${v ? ` ${v}` : ""} (${over} px too high)`);
+    }
+  }
+  [frame.style.width, frame.style.height] = size;
+  setVariant(panel.device, $("variant").value);
+  panel.refresh();
+  $("fit").textContent = problems.length ? `Scrolls: ${problems.join(", ")}` : "Fits a laptop screen";
+  $("fit").classList.toggle("no", problems.length > 0);
+}
+
+function resize() {
+  const [w, h] = $("screen").value.split("x").map(Number), room = $("room");
+  Object.assign(frame.style, { width: w + "px", height: h + "px", transform: `scale(${Math.min(1.6, room.clientWidth / w, room.clientHeight / h)})` });
+}
+
+function open(device) {
+  selected = null;
+  $("editor").value = device;
+  const [, , variants = []] = EDITORS[device];
+  $("variant").innerHTML = variants.map(v => `<option>${v}</option>`).join("");
+  $("variant").parentElement.hidden = !variants.length;
+  panel.open(device);
+  show();
+}
+
+// ---------------------------------------------------------------- which knob, which box
+/* What is under the mouse: { control (its element), p, key, id } or { box, key, group } */
+const keyOf = p => typeOf(panel.device) === "drums" && !p.drum ? "kit" : "params";
+const idOf = p => p.short ?? p.id;
+function at(target) {
+  const element = target.closest?.(".knob, .choice"), found = element && panel.controls.find(c => c.control.box === element);
+  if (found) return { control: element, p: found.p, key: keyOf(found.p), id: idOf(found.p), group: found.p.group };
+  const box = target.closest?.(".groups fieldset");
+  if (!box) return null;
+  if (box.dataset.group === undefined) return box.classList.contains("arrange-new") ? { box, group: NEW } : null;
+  const first = panel.controls.find(c => box.contains(c.control.box));
+  return first && { box, key: keyOf(first.p), group: first.p.group };
+}
+
+function mark() {
+  for (const { p, control } of panel.controls) control.box.classList.toggle("arrange-selected", Boolean(selected && selected.id === idOf(p) && selected.key === keyOf(p)));
+}
+
+const freeName = () => {
+  const used = Object.values(lists()).flat().map(p => p.group);
+  let name = "New box", n = 2;
+  while (used.includes(name)) name = `New box ${n++}`;
+  return name;
+};
+
+function moveKnob(from, to, after) {
+  change(() => {
+    if (to.key && to.key !== from.key) return "The kit's filter and grit are for the whole kit: they can't share a box with one drum's knobs.";
+    const list = lists()[from.key], knob = list.find(p => p.id === from.id);
+    if (to.id === from.id) return;
+    list.splice(list.indexOf(knob), 1);
+    if (to.id) list.splice(list.findIndex(p => p.id === to.id) + (after ? 1 : 0), 0, knob);
+    else list.push(knob);                  // the end of a box, or a new one
+    knob.group = to.group === NEW ? freeName() : to.group;
+  });
+}
+
+function moveBox(from, to, after) {
+  change(() => {
+    if (to.group === from.group && to.key === from.key) return;
+    if (to.group === NEW) return;
+    if (to.key !== from.key) return "The boxes of the whole kit come after those of one drum.";
+    const list = lists()[from.key], mine = list.filter(p => p.group === from.group), rest = list.filter(p => p.group !== from.group);
+    const theirs = rest.filter(p => p.group === to.group), place = rest.indexOf(after ? theirs.at(-1) : theirs[0]) + (after ? 1 : 0);
+    rest.splice(place, 0, ...mine);
+    list.splice(0, Infinity, ...rest);
+  });
+}
+
+function rename(what) {
+  const knob = Boolean(what.control), old = knob ? what.p.name : what.group;
+  const name = prompt(knob ? `A new name for the knob “${old}” (in code it stays ${what.id}):` : `A new name for the box “${old}”:`, old)?.trim();
+  if (!name || name === old) return;
+  change(() => {
+    if (knob) lists()[what.key].find(p => p.id === what.id).name = name;
+    else if (Object.values(lists()).flat().some(p => p.group === name)) return `There is already a box “${name}”: drag the knobs there instead.`;
+    else for (const p of lists()[what.key]) if (p.group === what.group) p.group = name;
+  });
+}
+
+function step(by) {                        // the arrow keys: past the next knob you can see
+  const seen = panel.controls.filter(c => !c.control.box.hidden && keyOf(c.p) === selected.key);
+  const next = seen[seen.findIndex(c => idOf(c.p) === selected.id) + by];
+  if (!next) return;
+  const mine = lists()[selected.key].find(p => p.id === selected.id);
+  const other = next.p.group !== mine.group;                  // into the next box: at its near side
+  moveKnob(selected, { key: selected.key, id: idOf(next.p), group: next.p.group }, other ? by < 0 : by > 0);
+}
+
+// ---------------------------------------------------------------- the mouse
+function start(event) {
+  if (!event.target.closest?.(".groups")) return;
+  event.preventDefault();                  // no knob turns, no list opens
+  event.stopPropagation();
+  if (event.type !== "pointerdown" || event.button) return;
+  const from = at(event.target);
+  if (!from || from.group === NEW) return;
+  if (!from.control && !event.target.closest("legend")) return;
+  win.focus();
+  drag = { from, x: event.clientX, y: event.clientY, on: false };
+}
+
+function over(event) {
+  if (!drag) return;
+  event.preventDefault();
+  event.stopPropagation();
+  if (!drag.on && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 5) return;
+  const line = doc.getElementById("arrange-line"), ghost = doc.getElementById("arrange-ghost");
+  if (!drag.on) {
+    drag.on = true;
+    ghost.textContent = drag.from.control ? drag.from.p.name : `▭ ${drag.from.group}`;
+    ghost.hidden = false;
+    if (drag.from.control) {               // somewhere to drop it for a box of its own
+      const box = doc.createElement("fieldset");
+      box.className = "arrange-new";
+      box.textContent = "+ new box";
+      const r = doc.querySelector("#sound .foot").getBoundingClientRect();
+      Object.assign(box.style, { left: r.left + 16 + "px", top: r.top + 2 + "px", width: r.width - 32 + "px", height: r.height - 4 + "px" });
+      doc.querySelector("#sound .groups").append(box);
+    }
+  }
+  Object.assign(ghost.style, { left: event.clientX + 12 + "px", top: event.clientY + 10 + "px" });
+  let to = at(doc.elementFromPoint(event.clientX, event.clientY) ?? doc.body);
+  if (to && !drag.from.control && to.control) to = at(to.control.closest("fieldset"));
+  drag.to = to;
+  line.hidden = !to;
+  if (!to) return;
+  const r = (to.control ?? to.box).getBoundingClientRect();
+  drag.after = to.control || !drag.from.control ? event.clientX > r.left + r.width / 2 : true;
+  Object.assign(line.style, { left: (drag.after ? r.right : r.left) - 2 + "px", top: r.top + "px", height: r.height + "px" });
+}
+
+function drop(event) {
+  if (!drag) return;
+  event?.preventDefault();
+  event?.stopPropagation();
+  const { from, to, after, on } = drag;
+  drag = null;
+  for (const id of ["arrange-line", "arrange-ghost"]) doc.getElementById(id).hidden = true;
+  doc.querySelector(".arrange-new")?.remove();
+  if (from.control) selected = { id: from.id, key: from.key };
+  if (on && to && event) return from.control ? moveKnob(from, to, after) : moveBox(from, to, after);
+  mark();
+}
+
+function keys(event) {
+  if (event.key === "Escape") { event.preventDefault(); event.stopImmediatePropagation(); return drop(); }
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "z") { event.preventDefault(); event.stopImmediatePropagation(); return back(); }
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s") { event.preventDefault(); event.stopImmediatePropagation(); return store(); }
+  if (selected && (event.key === "ArrowLeft" || event.key === "ArrowRight") && !/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    step(event.key === "ArrowRight" ? 1 : -1);
+  }
+}
+
+// ---------------------------------------------------------------- undo, save
+function back() {
+  if (!undo.length) return;
+  put(undo.pop());
+  say("Undone.");
+  draw();
+}
+
+async function store() {
+  if ($("save").disabled) return;
+  const sent = layout();
+  try {
+    const reply = await fetch("/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ stamp, layout: sent }) });
+    const answer = await reply.json();
+    if (!reply.ok) return say(`Not saved: ${answer.error ?? reply.status}`, true);
+    stamp = answer.stamp;
+    saved = JSON.stringify(sent);
+    show();
+    say("Saved in py/sounds.json. Now run: python3 build.py");
+  } catch { say("Not saved: tools/arrange.py doesn't answer. Is it still running?", true); }
+}
+
+frame.onload = () => {
+  win = frame.contentWindow;
+  doc = win.document;
+  if (!win.page) return say("The page doesn't start. Run python3 build.py once, then reload this page.", true);
+  ({ panel, patches } = win.page);
+  table = win.LIVEPY.sounds;
+  stamp = win.STAMP;
+  saved = JSON.stringify(layout());
+  doc.head.insertAdjacentHTML("beforeend", `<style>
+    #sound .groups .knob,#sound .groups .choice,#sound .groups legend{cursor:grab}#sound .groups .knob *,#sound .groups .choice *{pointer-events:none}
+    #sound .groups .knob:hover,#sound .groups .choice:hover{outline:1px dashed #7cc498}
+    #sound .arrange-selected{outline:2px solid #3ee6ff!important}
+    #sound .arrange-new{position:fixed;z-index:98;padding:2px 14px!important;background:#07120b;border:1px dashed #3ee6ff!important;color:#3ee6ff;font-size:12px}
+    #arrange-line{position:fixed;z-index:99;width:4px;background:#3ee6ff;pointer-events:none}
+    #arrange-ghost{position:fixed;z-index:99;padding:2px 8px;background:#3ee6ff;color:#050a07;font-size:13px;pointer-events:none}</style>`);
+  doc.body.insertAdjacentHTML("beforeend", '<div id="arrange-line" hidden></div><div id="arrange-ghost" hidden></div>');
+  for (const type of ["pointerdown", "mousedown", "click", "wheel"]) win.addEventListener(type, start, { capture: true, passive: false });
+  win.addEventListener("pointermove", over, true);
+  win.addEventListener("pointerup", drop, true);
+  win.addEventListener("pointercancel", () => drop(), true);
+  win.addEventListener("dblclick", event => {
+    if (!event.target.closest?.(".groups")) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const what = at(event.target);
+    if (what && (what.control || event.target.closest("legend"))) rename(what);
+  }, true);
+  win.addEventListener("keydown", keys, true);
+  doc.addEventListener("click", () => setTimeout(() => {      // a click elsewhere in the page may close or change the editor
+    if (panel.device === $("editor").value && panel.view === "sound") return;
+    open(panel.view === "sound" && EDITORS[panel.device] ? panel.device : $("editor").value);
+  }));
+  resize();
+  open("midi");
+  say();
+};
+$("editor").innerHTML = Object.entries(EDITORS).map(([device, [name]]) => `<option value="${device}">${name}</option>`).join("");
+$("editor").onchange = () => { open($("editor").value); say(); };
+$("variant").onchange = show;
+$("screen").onchange = resize;
+$("undo").onclick = back;
+$("save").onclick = store;
+addEventListener("keydown", event => { if (win) keys(event); });
+addEventListener("resize", resize);
+addEventListener("beforeunload", event => { if (!$("save").disabled) event.preventDefault(); });
+</script>
+</body>
+</html>

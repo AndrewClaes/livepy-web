@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDEyMDAiPjxzdHlsZT5ne2ZpbGw6bm9uZTtzdHJva2U6IzEyMTIxMjtzdHJva2Utd2lkdGg6NjQ7c3Ryb2tlLWxpbmVqb2luOnJvdW5kfUBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6ZGFyayl7Z3tzdHJva2U6I2VjZWNlYX19PC9zdHlsZT48Zz48Y2lyY2xlIGN4PSI2MDAiIGN5PSI2MDAiIHI9IjU2MCIvPjxwYXRoIGQ9Ik02MDAgNDAgTDEwODUgODgxIEwxMTUgODgxIFoiLz48cmVjdCB4PSIzNzMiIHk9IjQyOCIgd2lkdGg9IjQ1MyIgaGVpZ2h0PSI0NTMiLz48Y2lyY2xlIGN4PSI2MDAiIGN5PSI2NTUiIHI9IjIyNiIvPjwvZz48L3N2Zz4=">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAImUlEQVR4nLVXa2xUZRp+zpkznZnOtTNtp5KQShs0GBTstGjWGLttNmvVVUKyblkkXtio2bQmIhgh6y+xS/aH1/1lVEr7Q+NySRZaBBakK2iyTlkuqZq0DBgIRTozPWfOnJkzcy7P/pjpEdaidS9v8v16z/d973m/533e5xXyeYVYgJGEbdsgCVEUIUkSRFEEANi2DdM0Yds2BEGAKIoQBGEhx0JayEeWZcHlciEUCgMQYdsGcrkcNK0AAPD7axEKhSCKbgA2NC3v7PkxE34oA7ZtQxRF+P0haJqKEyc+w7Fjn+CLL8aRSqVgWRYEQYDL5cKSJUvQ0dGOzs5O3HPPz+D3B6FpOeeMG1o+r3C+JcsZmmaJuq5xaGiQ7e0JAiAANjQ0MJFIMBqNMhQK8Y47bmdjY6Pjb29PcGhokLqu0TRLlOXMvHfk8wrnDUBRsiTJiYmz7O7uIgBGo1H29/dxdHQ/FUXmu+++Q4/HQ1EU+eqrrzCXkzk6uo/9/X2MRqMEwO7uLk5MnCVJKkp2YQFULrc5MrKfDQ0NBMD+/j6mUlOcs6tXr3Dx4sVcunQpV61axUgkwsnJrx1/KjXF/v4+J1sjI/tJ2vMGgesvz5C0OTq6j263m3V1ddyzZzdJslwuMp3+lrZtc/PmFwiAw8M7mUz+gwC4bt1vaVkGM5mrLJeLJMk9e3azrq6Obrebo6P7qkFk5g8gl5ulYZQ4MXGWTU1NjMViHBv7hCQpy+kqJso8efIL+v1+3n33XVRVmSS5bt06AuDRo4dp2xZnZ9OU5TRJcmzsE8ZiMTY1NXFi4iwNo8Rcbnb+DBSLGru7uygIAvfu3UWSzGZnnABNs8zVq1cTAA8dOkDbNqnrGr/6aoKhUIj33nsvdb1AVZWZzyvMZmdIknv37qIgCOzu7mKxqH0/A7KcIUkOD+903nzuz7/z29y7dxcBsLf3NzSMMrPZGWYyV0la3Lp1CwFwx473qnsz1b2VTMxhYnh453V+5PMKNU1hPp9jItHGhoZ6XrhwjqVSgbncLFVVpqblqKoyV6xYwUWLFnF6+lIVbrYDPMPQuXLlSjY3N/PKlcssFvNUVZm53CxLpQIvXDjHhoZ6JhJtzOdz1TsVSpZlIRgM48iRwxgfP4n+/j40N7dAUbKQJAmmaSIQCGPbtldw+vRp3H//LzE2dhy6rsHlqhCpaZrw+fy4886V2LFjEG+++RYGBv7onFEsFtHc3ILe3l68/faf8fnnn6G7+xdQVQWYS/+WLS9d87YWFSVbjb7IycmvGY83MRKJMBKJUBRdDunMLVEUGQwGGY1GGY1GeebMPx3AKUqWtm3x0KEDBMAtW15ynkEUxQq3J5NJ1NfHsHz57SiXdYiiCJKoqfFi+/Y/IZ1Ow+PxQBAEBAJ+rF//GAYH38fg4PtYv/4xBAIBSJIESZKgqioGBrZXM1RpXuWyjuXLb0d9fQzJZBK2bVQoulBQKctptrQsYUdHB3Vdo6rKVJQsLcvk0aN/o9frY11dXZV6ww6QrrXh4Z0MhUKMRqNO7R84sJ9kJZuqKlPXNXZ0dLClZQllOc1CQSV0XeP09CXGYjH29PSQNBzwlUpFdnbex2AwyGXLllEURW7a9AJJVms9Q1nOcHa2gvTNmzdREAQ++OCDXLx4MROJNmqa6pQxabCnp4exWIzT05eo6xrnbVNzwPvggw9w7NgYnnnmabS13QmSWLNmNSzLcDTBnC6wLANr1qwGSaxYcQe2bn0J4+MnMTQ0BL8/BNM0522Gom3b8Pm8CIdDSKfT0PUSvF4vZmauYNu2AcTjTdi8+QUUi0VIkoRIJALSvk5wCIIA0kYkEoEoishms3jyyadwyy1LMTCwHdPTl+Dz+aDrJaTTaYTDIfh83kqrNk0TwWAIra2tOH8+hXQ6DZ8vgNdffwNTU1N48cVNaGy8CaVSCYZhYHJyCpLkgWVZTgCWZUGSPJicnIJt27BtGx6PFy+//AdcvHgRr732BrxeP9LpNM6fT6G1tRXBYDUr/16Gx4+P8ZtvUvT7/Wxra6MsZ1ku63z44V9REAT29NxP0yzRMEpUlCwVJUvDKNE0S3zggR4KgsBnn32GpmmwUMizq6uLHo+HqdQUjx//+/fKEN/V6McUBIEbNz7PDRueYk1NDY8cOeyg/JFHHqHX62VtbS3Xru1lKnWOtm3Qtg2mUue4dm0va2v9dLvd7Ov7vbPv1KmT9Pv9XL/+MW7c+DwFQeChQx87XCPk8woFAbBtoKurG19++RXcbjdcLhfuumsVbNuGy+XCmTNnkc1mUVNTA0VRUF9fj5UrVwAATp06XX3bMEqlEhYtWoRbb70VpmnA7a5BMplEsViEaZq47bZlOHr0CEQRIKua0DRNhMNR7Nz5Pp544ne46aYmBAIBZLNZR8/5fD5IkgSScLlcMAwDxWKh6quF2+12NKJhGND1IgRBhGmaiEaj0DQN09NXMDj4Lh5//CmHpq8TpS6XhIceehjHjo3hvffeQW9vL65e/RY1NTWwLLvKut8hXxAqwZEVuX6tr8J+ZTQ2xvHhhx9iw4an0dl5H/bv/yss65qSnF+QxBmPx3nixKckSVWVWSio1HVtQatQUB2xcuLEp4zH42xqiv+4IKlIMnJkZB8lSWIkEuHu3RVhUioVHPabY8prVy4367BiqVQgSe7evYuRSISSJHFkZB9J3liSLVyUWtR1zcna3N/oukbSIvlfiNKFyPKDBw/w8uWL1QtNkhVZdvnyRR48eOAny/IbTkaVfhCAaZr46KO/4K233kYyOQ4AaGiox803L0F9fQwAkE5ncOHCeczMpAEA7e0JPPdcPx599NeQJAn5fB6SNP8U+B+NZsnkOM6dS0FRFABAOBxGa2sL2tsT6Oz8+U8azX4wgDmbGzT9/gDmhlNVVVEsFgFUOCIYDP7vh9Nrjf+n8fxfSr2CPHGxi0EAAAAASUVORK5CYII=">
+<title>LivePy</title>
+<meta name="description" content="Live coding music in Python, in your browser. Edit the code, save, and it plays from the next step.">
+<style>
+/* The colours are those of LivePy's TUI (tui/style.py). */
+:root{color-scheme:dark;--bg:#050a07;--panel:#07120b;--raise:#0b1a10;--line:#1d6b3a;--faint:#10321e;
+--ink:#d8ffe6;--dim:#7cc498;--green:#39ff7a;--cyan:#3ee6ff;--amber:#ffb02e;--red:#ff6b82;--pink:#ff7ac8;--violet:#c3a6ff;
+--yellow:#f4ee5c;--orange:#ff8a50}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+button,select,input{font:inherit;color:var(--ink);background:var(--raise);border:1px solid var(--line);border-radius:3px;min-height:40px;padding:0 12px}
+button{cursor:pointer}button:hover,select:hover{border-color:var(--green)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+label{color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* the top row: logo, transport, Open and Save project. The second: the sequencer and the help. */
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:7px 16px;background:var(--raise)}
+h1{margin:0;font-size:22px;line-height:1;letter-spacing:-.02em;color:var(--bg);background:var(--green);padding:6px 9px}
+h1 a{color:inherit;text-decoration:none}h1:hover{background:var(--cyan)}
+header .project{display:flex;gap:8px;align-items:center;margin-left:auto}
+header button,header select{min-height:36px}
+.linkbutton{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:3px;background:var(--raise);color:var(--ink);text-decoration:none}
+.linkbutton:hover{border-color:var(--green)}
+#saveProject{border-color:var(--green);color:var(--green);white-space:nowrap}
+
+#transport{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+#transport>div{display:flex;align-items:center;gap:6px}
+/* the script sequencer: one line of rows */
+#seq{display:flex;align-items:center;gap:8px;padding:5px 16px 6px;overflow-x:auto;border-bottom:1px solid var(--faint)}
+#seq>button{min-height:32px;padding:0 10px;font-size:14px}
+#seq ol{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+#seq li{position:relative;display:flex;align-items:center;gap:2px;padding:2px 2px 5px;border:1px solid var(--line);border-radius:3px;background:var(--panel)}
+#seq li::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(var(--done,0) * 100%);background:var(--green)}
+#seq li.playing{border-color:var(--green)}#seq li.cued{border:1px dashed var(--cyan)}
+#seq select,#seq input,#seq li button{min-height:30px;font-size:13px;padding:0 5px}
+#seq select{max-width:130px}#seq input{width:9ch}
+#seq .cue{min-width:28px;font-weight:700}#seq .remove{color:var(--dim)}
+#seq label{display:flex;gap:5px;align-items:center;white-space:nowrap;font-size:14px}#seq label input{min-height:0;width:auto;accent-color:var(--green)}
+#example{width:210px}#seqOn{white-space:nowrap}#seqOn[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+#seq:not(.on) ol{opacity:.7}
+#play{min-width:84px;min-height:40px;font-weight:700;font-size:17px;background:var(--green);border-color:var(--green);color:var(--bg)}
+#play:hover{background:#8dffb4}
+#play[aria-pressed=true]{background:transparent;color:var(--green)}
+#rewind,#panic{min-height:40px}
+#panic:hover{border-color:var(--red);color:var(--red)}
+#tempo{width:3.3ch;min-height:36px;box-sizing:content-box;padding:0 2px;font-size:30px;line-height:1;font-weight:700;color:var(--green);background:none;border:0;text-align:center;-moz-appearance:textfield;appearance:textfield}
+#tempo::-webkit-inner-spin-button{appearance:none}
+.nudge{min-width:34px;padding:0;font-size:18px}
+#where{color:var(--cyan);min-width:12.5ch;font-size:15px}
+
+.out.master{grid-template-columns:6px 58px minmax(0,1fr);margin-top:8px}
+
+
+#roll{position:absolute;inset:0;display:block;width:100%;height:100%;background:var(--panel);border-block:1px solid var(--faint)}
+#sound{--own:var(--ink);position:absolute;inset:0;padding:6px 16px 6px;background:var(--panel);border-block:1px solid var(--own);overflow:auto;overscroll-behavior:contain}
+#sound[data-device=midi]{--own:var(--green)}#sound[data-device=midi2]{--own:var(--cyan)}#sound[data-device=midi3]{--own:var(--amber)}#sound[data-device=midi4]{--own:var(--pink)}#sound:is([data-device=delay],[data-device=reverb]){--own:var(--violet)}#sound[data-device=smp]{--own:var(--yellow)}#sound[data-device=brk]{--own:var(--orange)}
+#sound button,#sound select,#sound .bar input{min-height:30px;padding:0 8px;font-size:13px}
+#sound .bar{gap:5px}#sound #presetName{width:96px}#sound #preset{max-width:150px}#closePanel{font-size:18px}
+.bar,.bar form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar h2{color:var(--bg);background:var(--own);padding:5px 10px;font-size:16px;line-height:1.5}
+.bar #presetName{width:17ch}.bar .space{flex:1}
+.pads{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pads small{color:var(--dim);font-size:13px}
+.pads [aria-pressed=true]{background:var(--own);color:var(--bg)}.pads [aria-pressed=true] small{color:inherit}
+.groups{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:4px}
+.groups fieldset{display:flex;flex-wrap:wrap;gap:0 1px;align-items:start;margin:0;padding:0 5px 2px;border:1px solid var(--faint);border-radius:3px}
+.groups legend{padding:0 5px;color:var(--own);font-size:13px}
+.knob{display:grid;grid-template-columns:minmax(58px,max-content);padding:0 2px;justify-items:center;font-size:13px;line-height:1.2}
+.knob .name,.choice .name{color:var(--dim);white-space:nowrap}
+.knob .name{font-size:12px}
+.knob svg{width:34px;height:34px;cursor:ns-resize;touch-action:none;border-radius:50%}
+.knob path,.knob line{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round}
+.knob .arc,.knob line{stroke:var(--own)}.knob line{stroke-width:3}
+#sound .knob .value{width:100%;min-width:0;max-width:72px;min-height:20px;padding:0;border:0;background:none;text-align:center;font-size:13px;color:var(--ink)}
+#sound .knob .value:focus{background:var(--raise)}
+.bycode .arc,.bycode line{stroke:#fff}.bycode .name{color:var(--bg);background:#fff;padding:0 4px;border-radius:2px}
+.choice{display:grid;gap:5px;font-size:13px;line-height:1.3;margin-right:6px}
+.choice .pick{display:flex;gap:6px}.choice .name{justify-self:start}
+#sound.drop{outline:2px dashed var(--own);outline-offset:-4px}
+.help{margin:5px 0 0;min-height:22px;font-size:13px;color:var(--dim)}
+/* the bottom of an editor: the files of a folder (one line of numbers), and the help */
+#sound .foot{position:sticky;bottom:-6px;margin:0 -16px -6px;padding:2px 16px 6px;background:var(--panel);border-top:1px solid var(--faint)}
+#sound .foot .help{margin-top:2px;min-height:0}
+.files{display:flex;align-items:center;gap:8px;margin-top:4px;min-width:0}
+.files[hidden]{display:none}
+.files .folder{flex:none;min-width:48px;font-size:12px;color:var(--dim)}
+.files .cells{display:flex;gap:2px;flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.files .cells button{flex:none;min-width:28px;min-height:26px;padding:0 3px;font-size:12px;color:var(--dim)}
+.files .cells [aria-pressed=true]{background:var(--own);border-color:var(--own);color:var(--bg)}
+.files .cells .bycode{outline:2px solid #fff;outline-offset:-2px}
+.files .filename{flex:0 1 180px;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.files .loaders{display:flex;gap:5px;margin-left:auto;flex:none}
+.files.synthsound .folder,.files.synthsound .cells,.files.synthsound .filename{display:none}
+.groups .loopview{display:block;flex:1 1 240px;max-width:560px;min-width:0}.loopview canvas{display:block;width:100%;height:64px;margin-top:2px;background:var(--bg);border:1px solid var(--faint);border-radius:3px;cursor:pointer;touch-action:manipulation}
+#loopInfo{margin:4px 0 0;font-size:13px;color:var(--dim)}
+.portpick{display:flex;gap:8px;align-items:center;font-size:14px}
+.ccs #ccList{display:grid;grid-template-columns:repeat(2,auto);gap:4px 14px;font-size:13px;padding-top:4px}
+.ccs label{display:flex;justify-content:space-between;gap:6px;align-items:center}.ccs input{width:5ch;min-height:26px;padding:0 4px;text-align:right}
+.ccs input:disabled{opacity:.4}
+
+/* below the two top rows: the piano roll (or an editor), the code and the messages on the left;
+   the mixer and MIDI input on the right, the whole height; the log next to the messages */
+/* The golden ratio (φ = 1.618): code column : mixer column = φ² : 1 (2.618 : 1); piano roll : (code + messages)
+   = 1 : φ; the messages row is 1/φ⁴ of the height. Expand: the code takes the piano roll's row too. */
+main{display:grid;grid-template-columns:minmax(0,2.618fr) minmax(360px,1fr);grid-template-rows:minmax(0,.382fr) minmax(0,.472fr) minmax(96px,.146fr);
+  grid-template-areas:"stage mixer" "code mixer" "messages log";min-height:0}
+main.expanded{grid-template-areas:"code mixer" "code mixer" "messages log"}main.expanded #stage{display:none}
+#stage{grid-area:stage;position:relative;min-height:0}
+#editing{grid-area:code;display:grid;grid-template-rows:auto minmax(0,1fr);border-right:1px solid var(--faint);min-height:0}
+#messages{grid-area:messages;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;border-right:1px solid var(--faint)}
+aside{grid-area:mixer;min-height:0;overflow:auto;border-bottom:1px solid var(--faint);display:flex;flex-direction:column}
+#tools{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 10px;border-top:1px solid var(--faint)}
+#tools button{min-height:30px;padding:0 6px;font-size:13px}
+#tabs{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;padding:8px 16px 0;border-bottom:1px solid var(--line)}
+#tabs [role=tab]{border-color:transparent;border-bottom:0;border-radius:3px 3px 0 0;background:none;color:var(--dim)}
+#tabs [aria-selected=true]{background:var(--panel);border-color:var(--line);color:var(--ink);margin-bottom:-1px}
+#tabs [role=tab].changed::after{content:" •";color:var(--amber)}
+#tab-doc,#tab-scratch{font-style:italic}#tab-doc{max-width:18ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#expandBox{margin-left:auto;display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13px;color:var(--dim)}#expandBox+#save{margin-left:0}
+#code.readonly{background:var(--bg)}#code.readonly .lines{background:var(--bg)}
+
+/* a doc, or About: Markdown as readable text (js/markdown.js) */
+#doc{grid-column:1/-1;width:100%;max-width:980px;padding:6px 28px 60px;outline-offset:-2px}#doc[hidden]{display:none}#code:has(#doc:not([hidden])){grid-template-columns:minmax(0,1fr)}
+.doc{font-size:14.5px;line-height:1.6;overflow-wrap:break-word}.doc>:first-child{margin-top:10px}
+.doc :is(h1,h2,h3,h4,h5,h6){background:none;padding:0;line-height:1.3;letter-spacing:0;scroll-margin-top:12px}
+.doc h1{font-size:24px;color:var(--green);margin:14px 0 10px}.doc h1:hover{background:none}.doc h2{font-size:19px;color:var(--cyan);margin:30px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--faint)}
+.doc h3{font-size:16px;color:var(--green);margin:22px 0 6px}.doc :is(h4,h5,h6){font-size:15px;color:var(--ink);margin:18px 0 4px}
+.doc p{margin:9px 0;max-width:none}.doc b{color:#fff}.doc em{color:var(--yellow)}.doc a{color:var(--cyan);text-underline-offset:3px}.doc a:hover{color:var(--green)}
+.doc :is(ul,ol){margin:8px 0;padding-left:26px}.doc li{margin:4px 0}.doc li::marker{color:var(--green)}
+.doc code{padding:1px 5px;border-radius:3px;background:var(--raise);color:#f0d9a0;font-size:.95em}
+.doc pre{margin:12px 0;padding:10px 14px;overflow-x:auto;white-space:pre;line-height:1.5;font:inherit;font-size:14px;background:var(--panel);border:1px solid var(--faint);border-left:3px solid var(--line);border-radius:3px}
+#code .doc pre{padding:10px 14px;white-space:pre}.doc pre i{font-style:normal}.doc pre .f{text-decoration:none}
+.doc blockquote{margin:12px 0;padding:4px 14px;background:var(--raise);border-left:3px solid var(--cyan);border-radius:3px}
+.doc table{width:100%;margin:12px 0;border-collapse:collapse;font-size:14px;line-height:1.5}.doc :is(th,td){padding:6px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--faint)}
+.doc th{color:var(--dim);font-weight:400;border-bottom-color:var(--line)}.doc td:first-child:has(code){width:36%}.doc td code{overflow-wrap:break-word;-webkit-box-decoration-break:clone;box-decoration-break:clone}.doc tbody tr:hover{background:var(--panel)}
+.doc hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+#clockBtn{font-size:13px;padding:0 9px}#clockBtn:not([data-mode=internal]){color:var(--cyan);border-color:var(--cyan)}
+#clockBtn.waiting{color:var(--amber);border-color:var(--amber)}#tempo.measured{color:var(--cyan)}
+.clockwin .modes{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.clockwin .modes [aria-checked=true]{background:var(--green);color:var(--bg);border-color:var(--green)}
+.clockwin .what,.clockwin fieldset p{margin:4px 0;font-size:13px;color:var(--dim);max-width:60ch}
+.clockwin fieldset{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.clockwin fieldset>legend+*{flex-basis:100%}
+.clockwin label{font-size:13px;color:var(--dim)}.clockwin #learn[aria-pressed=true]{color:var(--amber);border-color:var(--amber)}
+#restore{min-height:32px;font-size:13px}
+#save{margin-left:auto;margin-bottom:8px;border-color:var(--green);color:var(--green)}
+#save.changed{background:var(--green);color:var(--bg);font-weight:700}
+#code{display:grid;grid-template-columns:max-content minmax(max-content,1fr);overflow:auto;background:var(--panel);align-content:start;font-size:15px;line-height:23px}
+#code pre,#code textarea{margin:0;padding:12px 16px 60px 12px;font:inherit;white-space:pre;tab-size:4}
+#code .lines{position:sticky;left:0;z-index:1;padding-left:16px;text-align:right;color:#3f8c5c;background:var(--panel);user-select:none}
+#code .lines b{color:var(--bg);background:var(--red)}
+#code .paint{grid-area:1/2;pointer-events:none}
+#code textarea{grid-area:1/2;width:100%;height:100%;resize:none;overflow:hidden;border:0;border-radius:0;background:none;color:transparent;caret-color:var(--cyan);outline:none}
+#code textarea::selection{background:#1d6b3a99}
+.paint i{font-style:normal}
+.c{color:#6aa382}.s{color:#f0d9a0}.n{color:#a8e9ff}.k{color:#8dffb4;font-weight:700}.f{color:#b9f7cf;text-decoration:underline dotted #2f8a52;text-underline-offset:4px}
+.midi{color:var(--green);font-weight:700}.midi2{color:var(--cyan);font-weight:700}.midi3{color:var(--amber);font-weight:700}.midi4{color:var(--pink);font-weight:700}
+.midi5{color:#a6ffc4;font-weight:700}.midi6{color:#a8f3ff;font-weight:700}.midi7{color:#ffd696;font-weight:700}.midi8{color:#ffbfe4;font-weight:700}
+.smp{color:var(--yellow);font-weight:700}.brk{color:var(--orange);font-weight:700}
+#hint{margin:0;padding:8px 16px;border-top:1px solid var(--faint);color:var(--dim);font-size:14px;line-height:1.4;min-height:0;overflow:auto}
+#hint b{color:var(--ink);font-weight:400}
+#state{margin:0;padding:8px 16px;background:var(--raise);min-height:40px}
+#state[data-kind=ok]{color:var(--green)}#state[data-kind=busy]{color:var(--cyan)}#state[data-kind=warn]{color:var(--amber)}#state[data-kind=bad]{color:var(--red)}
+
+h2{margin:0;font-size:15px;color:var(--green)}
+#outputs{padding:8px 10px 10px}
+/* the mixer: meter, name, what it plays, mute, solo, sends to delay and reverb, volume */
+.out,.mixhead{display:grid;grid-template-columns:6px 56px minmax(0,1fr) 28px 28px 28px 28px 58px;gap:4px;align-items:center;margin-top:3px;color:var(--own,var(--ink))}
+.mixhead{margin:2px 0 -2px;font-size:11px;color:var(--dim);text-align:center}.mixhead span:last-child{text-align:left;padding-left:4px}
+.out .knob.send svg{width:26px;height:26px}.out .knob.send .value{display:none}
+.out select,.out button{min-height:29px;font-size:14px}
+.out.midionly .port{display:flex;gap:4px;min-width:0}.out.midionly .port select{flex:1;min-width:0}
+.out .clk{flex:none;width:36px;padding:0;font-size:11px;font-weight:700;color:var(--dim)}
+.out .clk[aria-pressed=true]{background:var(--own);border-color:var(--own);color:var(--bg)}
+.out .channel{grid-column:span 2;padding:0 1px;font-size:11px}
+.out select{width:100%;padding:0 6px}
+.out .device{padding:0 2px;border:0;background:none;color:inherit;text-align:left;font-size:14px;white-space:nowrap}.out .device:hover{text-decoration:underline}
+.out .device[aria-expanded=true]{background:var(--own,var(--ink));color:var(--bg)}
+.out .mute,.out .solo{padding:0;font-size:13px;font-weight:700;color:var(--dim)}
+.out .mute[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--bg)}
+.out .solo[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:var(--bg)}
+.out button.bycode{outline:2px solid #fff;outline-offset:-2px}
+.out.silent .device,.out.silent select{opacity:.4}
+.meter{position:relative;width:6px;height:28px;background:var(--faint);border-radius:2px;overflow:hidden}
+.meter::after{content:"";position:absolute;inset:0;background:currentColor;transform-origin:bottom;transform:scaleY(var(--level,0))}
+.meter.hot::after{background:var(--red)}
+.knob.small{width:auto;display:flex;align-items:center;gap:2px}
+.knob.small .name{display:none}.knob.small svg{width:30px;height:30px;flex:none}
+.out .knob.small .value{width:42px;min-height:0;padding:0;border:0;background:none;font-size:12px;color:var(--ink);text-align:left}
+.out .knob.small .value:focus{background:var(--raise)}
+.out .knob.small.bycode .arc,.out .knob.small.bycode line{stroke:#fff}
+#fxhead,#midihead{margin-top:8px}
+#gear{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}#gear button,#gear select{min-height:34px;font-size:14px}
+#gear p{margin:0;font-size:13px;color:var(--dim);flex-basis:100%}
+#gear #noteIn{flex:1 1 150px;min-width:0}#gear label select{min-width:0}
+@media (max-height:960px){                 /* most screens: the mixer and the tools fit without scrolling */
+.out select,.out button{min-height:25px;font-size:13px}.out{margin-top:2px}.out .knob.small svg{width:25px;height:25px}
+.out .knob.send svg{width:23px;height:23px}#fxhead,#midihead{margin-top:5px}#gear{margin-top:7px}
+#gear button,#gear select{min-height:29px}}
+@media (max-height:800px){                 /* 1366×768: tighter still */
+.out select,.out button{min-height:23px}.out{margin-top:1px}.out .knob.small svg{width:23px;height:23px}
+.out .knob.send svg{width:21px;height:21px}#fxhead,#midihead{margin-top:3px}
+.out select,.out button{min-height:22px}#outputs{padding:3px 10px 4px}#gear{margin-top:3px}#tools{padding:4px 10px}#tools button{min-height:25px}.out .knob.small svg{width:22px;height:22px}}
+#gear label{display:flex;gap:8px;align-items:center;flex:1 1 200px;font-size:13px}#gear select{flex:1}
+#logbox{grid-area:log;display:grid;grid-template-rows:auto minmax(0,1fr);padding:6px 0 0 16px;min-height:0;border-top:1px solid var(--faint)}
+#log{overflow:auto;margin:2px 0 0;padding:0 16px 6px 0;list-style:none;font-size:13px;line-height:1.4}
+#boxTabs{display:flex;align-items:center;gap:4px}#boxTabs [role=tab]{min-height:24px;padding:0 8px;font-size:13px;border-color:transparent;background:none;color:var(--dim)}
+#boxTabs [aria-selected=true]{color:var(--green);border-color:var(--line)}#boxTabs .news::after{content:" •";color:var(--amber)}
+#docsWhere{margin-left:auto;padding-right:16px;font-size:12px;color:var(--dim)}#boxTabs:has(#tab-log[aria-selected=true]) #docsWhere{display:none}
+#docList{overflow:auto;margin:2px 0 0;padding:0 16px 6px 0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 8px;align-content:start}
+#docList button{width:100%;min-height:24px;padding:0 6px;text-align:left;font-size:13px;border-color:transparent;background:none;color:var(--ink)}
+#docList button:hover,#docList [aria-current=true]{border-color:var(--line);color:var(--green)}
+#log li{padding:3px 0;overflow-wrap:anywhere}
+#log .warn{color:var(--amber)}#log .error{color:var(--red)}#log .livecode{color:var(--cyan)}
+
+dialog{width:min(860px,94vw);max-height:88vh;padding:0;background:var(--panel);color:var(--ink);border:1px solid var(--green);border-radius:3px}
+dialog::backdrop{background:#050a07cc}
+dialog .top{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 18px;background:var(--raise)}
+dialog .top h2{font-size:20px;flex:1}
+dialog .body{padding:4px 18px 20px}
+.dim{color:var(--dim)}
+.lib{display:grid;grid-template-columns:minmax(160px,240px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:620px){.lib{grid-template-columns:1fr}}
+#libFolders,#libIrs,#libMidi{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+#libFolders button{width:100%;display:flex;justify-content:space-between;gap:8px;text-align:left;min-height:36px}
+#libFolders small,#libIrs small,#libMidi small,.libhead small{color:var(--dim)}#libSay{color:var(--cyan);min-height:1.2em}
+#libFolders [aria-pressed=true]{border-color:var(--green);background:var(--panel)}
+.libhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.libhead h3{margin:0}
+.libfiles{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px}
+.libfiles li{display:flex;gap:2px}.libfiles button{min-height:32px;font-size:13px}
+.libfiles [data-play]{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.libfiles b{color:var(--green);margin-right:4px}.libfiles [data-remove]{padding:0 9px}
+#libIrs li,#libMidi li{display:flex;gap:10px;align-items:center;justify-content:space-between;max-width:560px}
+dialog h3{margin:20px 0 6px;color:var(--cyan);font-size:16px}
+dialog p{max-width:74ch}
+dl{margin:0}dl div{padding:7px 0;border-top:1px solid var(--faint)}dt{color:var(--green);overflow-wrap:anywhere}dd{margin:2px 0 0;color:var(--dim)}
+code{color:#b9f7cf;overflow-wrap:anywhere}
+#aboutText .dim{margin-top:22px;font-size:13px}
+#aboutBox .reset{margin:20px 0 4px;padding-top:14px;border-top:1px solid #1d3b2b;line-height:1.6;color:#8fb0a0}#aboutBox .reset button{margin-right:10px}
+#keys dl div{display:grid;grid-template-columns:190px 1fr;gap:12px}
+[hidden]{display:none!important}
+
+@media(max-width:1560px){                 /* laptops: the top row stays one line */
+#transport .tempo{margin-right:6px}
+header .project label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#example{width:150px}#saveProject{padding:0 10px}#where{min-width:10.5ch;font-size:14px}#transport{gap:8px 9px}header{gap:8px 10px}
+#play{min-width:70px}#rewind,#panic{padding:0 9px}
+}
+@media(max-width:1380px){                 /* smaller laptops: the labels of tempo, step and beats only for screen readers */
+#transport .tempo label,#transport label[for=step],#transport label[for=beats]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+/* The sound editors fill their window: --k is the size of everything in the boxes. js/panel.js (fill) takes the largest
+   one that fits without scrolling, 1 to 2.6; the boxes stretch over what is left. All sizes here are for --k = 1. */
+@media(min-width:1001px){
+#sound{padding-top:4px}#sound button,#sound select,#sound .bar input{min-height:26px;padding:0 6px;font-size:12px}
+#sound .bar h2{padding:2px 9px;font-size:15px}
+#sound[data-view=sound]{--k:1;display:flex;flex-direction:column}#sound[data-view=sound]>*{flex:none}
+#sound[data-view=sound]>.groups{flex:1 0 auto;align-content:stretch}
+#sound[data-view=sound] .groups fieldset{flex-grow:var(--knobs,1);justify-content:space-evenly;align-content:center}
+#sound .groups{gap:2px 5px;margin-top:2px}#sound .groups fieldset{padding:0 3px 1px;gap:0}#sound .groups legend{padding:0 4px;font-size:min(14px,calc(12px*var(--k,1)));line-height:14px}
+#sound .knob{grid-template-columns:minmax(calc(45px*var(--k,1)),max-content);padding:0 1px;line-height:1.15}
+#sound .knob .name,#sound .choice .name{font-size:min(14px,calc(11px*var(--k,1)));letter-spacing:-.02em}
+#sound .knob svg{width:calc(29px*var(--k,1));height:calc(29px*var(--k,1))}
+#sound .knob .value{width:0;min-width:100%;max-width:none;min-height:calc(15px*var(--k,1));font-size:min(14px,calc(11px*var(--k,1)));line-height:1.35;letter-spacing:-.03em}
+#sound .choice{gap:calc(2px*var(--k,1));margin-right:3px;line-height:1.15}
+#sound .choice select,#sound .choice button{min-height:min(32px,calc(25px*var(--k,1)));padding:0 2px;max-width:calc(86px*var(--k,1));font-size:min(14px,calc(12px*var(--k,1)))}
+#sound .pads{margin-top:3px;gap:4px}#sound .loopview{flex-basis:200px;max-width:none}#sound[data-view=sound] .groups .loopview{flex-grow:12}#sound .loopview canvas{height:calc(36px*var(--k,1))}
+#sound #loopInfo{margin:1px 0 0;font-size:11px;line-height:14px;height:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#sound .foot{padding-top:1px;padding-bottom:4px}#sound .foot .help{margin-top:1px;font-size:12px;line-height:17px}
+#sound .files{margin-top:2px}#sound .files button{min-height:22px}
+#sound[data-help="2"] .foot .help{height:34px}   /* room for a long help text; or else it covers what is above it for a moment */
+#sound[data-help="1"] .foot{padding-bottom:22px}#sound[data-help="1"] .foot .help{position:absolute;left:0;right:0;bottom:0;margin:0;padding:1px 16px 4px;background:var(--panel);pointer-events:none}
+}
+@media(max-width:1000px),(max-height:640px){
+body{display:block;height:auto}
+main{grid-template-columns:minmax(0,1fr);grid-template-rows:max(320px,48vh) auto auto auto auto;grid-template-areas:"stage" "code" "messages" "mixer" "log"}
+main.expanded{grid-template-rows:auto;grid-template-areas:"code" "messages" "mixer" "log"}main.expanded #code{height:80vh}
+#editing,#messages{border-right:0}#code{height:min(62vh,540px)}#hint{min-height:56px}#log{max-height:260px}#logbox{min-height:160px}
+}
+@media(max-width:600px){#doc{padding:4px 14px 40px}.doc td code{overflow-wrap:anywhere}.doc :is(th,td){padding:6px 5px}.doc td:first-child{min-width:0}#transport{gap:8px 12px}header .project{margin-left:0;flex-wrap:wrap}#keys dl div{grid-template-columns:1fr;gap:2px}input,select,#code{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="https://andrewclaes.net/livepy.html" target="_blank" rel="noopener" title="LivePy on andrewclaes.net">LivePy</a></h1>
+  <section id="transport" aria-label="Transport">
+    <button id="play" aria-pressed="false">Play</button>
+    <button id="rewind">Rewind</button>
+    <div class="tempo">
+      <button class="nudge" id="slower" aria-label="Slower">−</button>
+      <input id="tempo" type="number" min="20" max="999" value="96" aria-label="Tempo in beats per minute">
+      <button class="nudge" id="faster" aria-label="Faster">+</button>
+      <label for="tempo">BPM</label>
+    </div>
+    <button id="clockBtn" data-mode="internal" title="Clock: where time comes from (key c)">Internal</button>
+    <div><label for="step">Step</label><select id="step" title="Step: how long one step is"></select></div>
+    <div><label for="beats" title="Beats in a bar">Beats</label><select id="beats" title="Beats in a bar"></select></div>
+    <div id="where">bar 0, beat 0</div>
+    <button id="panic" title="MIDI panic: all notes off on every output and channel; the built-in sounds stop too (key p)">Panic</button>
+  </section>
+  <div class="project">
+    <label for="example">Open</label>
+    <select id="example"></select>
+    <button id="saveProject" title="Save the folder as a project: its scripts, sounds.py, the mixer, MIDI settings, clock and sequence; with its samples if you like (Ctrl+Shift+S)">Save project</button>
+  </div>
+</header>
+
+<section id="seq" aria-label="Script sequencer">
+  <button id="seqOn" aria-pressed="false" title="Play the scripts of this folder in this order: each row is a script number and how long">Sequence</button>
+  <ol id="seqRows" aria-label="Rows: a script and how long (bars, or a condition)"></ol>
+  <button id="seqAdd" aria-label="Add a row" title="Add a row">+</button>
+  <label title="After the last row, start again at row 0"><input type="checkbox" id="seqLoop"> Loop</label>
+  <label title="The editor shows the script that plays"><input type="checkbox" id="seqFollow"> Follow</label>
+</section>
+
+<main>
+  <div id="stage">
+    <canvas id="roll" role="img" aria-label="Piano roll of the notes that are playing"></canvas>
+    <section id="sound" aria-label="Sound editor" hidden></section>
+  </div>
+
+  <section id="editing" aria-label="Code">
+    <div id="tabs">
+      <div role="tablist" aria-label="Files">
+        <button role="tab" id="tab-livecode" data-file="livecode.py" aria-selected="true">livecode.py</button>
+        <button role="tab" id="tab-functions" data-file="functions.py" aria-selected="false">functions.py</button>
+        <button role="tab" id="tab-sounds" data-file="sounds.py" aria-selected="false" title="Every preset, knob and the mixer as code (web only). Turn a knob and it changes; change it and save: the knobs follow">sounds.py</button>
+        <button role="tab" id="tab-doc" data-file="doc" aria-selected="false" title="LivePy's documentation, read only: choose a file in Files (bottom right)">README.md</button>
+        <button role="tab" id="tab-scratch" data-file="scratchpad" aria-selected="false" title="Type anything: kept in this browser and in Save project">scratchpad</button>
+      </div>
+      <button id="restore" hidden>Restore the original</button>
+      <label id="expandBox" title="The code takes the space of the piano roll. An editor that opens makes it small again for a while (key x)"><input type="checkbox" id="expand"> Expand</label>
+      <button id="save">Save</button>
+    </div>
+    <div id="code">
+      <pre class="lines" aria-hidden="true"></pre>
+      <pre class="paint" aria-hidden="true"></pre>
+      <textarea id="source" aria-label="Python code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+      <article id="doc" class="doc" tabindex="0" aria-label="LivePy documentation, read only" hidden></article>
+    </div>
+  </section>
+
+  <section id="messages" aria-label="Messages">
+    <p id="hint"></p>
+    <p id="state" role="status" data-kind="busy">Starting Python</p>
+  </section>
+
+  <aside>
+    <section id="outputs" aria-label="Mixer">
+      <h2>Mixer</h2>
+      <div id="slots"></div>
+      <h2 id="midihead">MIDI only</h2>
+      <div id="midiouts"></div>
+      <h2 id="fxhead">Effects</h2>
+      <div id="effects"></div>
+      <div id="gear">
+        <button id="connect" title="Play MIDI gear, listen to a keyboard, follow a MIDI clock. Channel 10 of midi ... midi4 always plays the built-in drums">Connect MIDI gear</button>
+        <label id="noteIn" hidden title="The notes key(&quot;follow&quot;), snap() and canon(&quot;follow&quot;) listen to">Notes in <select id="input"></select></label>
+        <button id="addFile" title="A .mid file for midifile() in your code">Add a MIDI file</button>
+        <input id="file" type="file" accept=".mid,.midi" hidden>
+        <input id="audioFile" type="file" accept="audio/*,.wav,.aif,.aiff,.flac,.mp3,.ogg" hidden>
+        <input id="scriptFolder" type="file" webkitdirectory multiple hidden>
+        <input id="folderFile" type="file" webkitdirectory multiple hidden>
+        <input id="loopFiles" type="file" accept="audio/*,.wav,.aif,.aiff,.flac,.mp3,.ogg" multiple hidden>
+        <p id="gearNote" hidden></p>
+      </div>
+    </section>
+    <nav id="tools" aria-label="Library, help and about">
+      <button id="openLibrary" title="Every folder of samples, impulse response and MIDI file: listen, load, delete">Library</button>
+      <button id="openCheat" title="Every function, with its parameters (key ?)">Cheatsheet</button>
+      <button id="openKeys" title="The keys of the page">Keys</button>
+      <button id="openAbout" title="What LivePy is, and who makes it">About</button>
+    </nav>
+  </aside>
+
+  <section id="logbox" aria-label="Files and log">
+    <div role="tablist" id="boxTabs" aria-label="Files or log">
+      <button role="tab" id="tab-files" aria-selected="false" aria-controls="docList">Files</button>
+      <button role="tab" id="tab-log" aria-selected="true" aria-controls="log">Log</button>
+      <span id="docsWhere">LivePy docs, read only</span>
+    </div>
+    <ul id="docList" aria-label="LivePy's docs" hidden></ul>
+    <ul id="log"></ul>
+  </section>
+</main>
+
+<dialog id="cheat" aria-label="Cheatsheet">
+  <div class="top"><h2>Cheatsheet</h2><input id="find" type="search" placeholder="Find a function" aria-label="Find a function"><button class="close">Close</button></div>
+  <div class="body" id="sheet"></div>
+</dialog>
+
+<dialog id="library" aria-label="Library">
+  <div class="top"><h2>Library</h2><button id="libNewFolder" title="A new folder of samples: give it a name, then choose its files">New folder</button><button id="libLoadFolder" title="A folder from your disk becomes a folder here">Load a folder</button><button id="libLoadFiles" title="Audio files into “My samples”">Load files</button><button class="close">Close</button></div>
+  <div class="body">
+    <p class="dim">Every sample is a folder and a number: the files of a folder are numbered from 0, in order of name.
+      Click a file to hear it. What you load stays in this browser until you delete it here.</p>
+    <p id="libSay" role="status"></p>
+    <div class="lib"><ul id="libFolders" aria-label="Folders"></ul><div id="libFiles"></div></div>
+    <div class="libhead"><h3>Impulse responses (reverb)</h3><button id="libLoadIr" title="A recording of a space, for fx.reverb(ir=...)">Load an impulse response</button></div>
+    <ul id="libIrs"></ul>
+    <div class="libhead"><h3>MIDI files</h3><button id="libAddMidi" title="A .mid file for learn(), rhythm() or midifile() in your code">Add a MIDI file</button></div>
+    <ul id="libMidi"></ul>
+  </div>
+</dialog>
+
+<dialog id="saveBox" aria-label="Save project">
+  <div class="top"><h2>Save project</h2><button class="close">Close</button></div>
+  <div class="body">
+    <p>Saves this folder as a project: its scripts, <b>sounds.py</b> (every sound, effect and the mixer), the sequence, and
+      project.json with where each output plays, the MIDI settings, the clock, the scratchpad, your presets and functions.py.</p>
+    <p><label><input type="checkbox" id="withSamples"> Also download a .zip with the samples it uses</label></p>
+    <p class="dim" id="usedMedia"></p>
+    <p><button id="saveNow">Save project</button></p>
+  </div>
+</dialog>
+
+<dialog id="aboutBox" aria-label="About">
+  <div class="top"><h2>About</h2><button class="close">Close</button></div>
+  <div class="body"><div id="aboutText" class="doc"></div>
+    <p class="reset"><button id="resetAll" title="Delete everything this page kept in this browser and start fresh">Reset this browser…</button>
+      Start fresh: deletes your scripts, settings and loaded files in this browser (not on your disk).</p></div>
+</dialog>
+
+<dialog id="keys" aria-label="Keys">
+  <div class="top"><h2>Keys</h2><button class="close">Close</button></div>
+  <div class="body">
+    <h3>While you type</h3>
+    <dl id="typing"></dl>
+    <h3>Outside the editor (Esc gets you there)</h3>
+    <dl id="outside"></dl>
+    <p id="built"></p>
+  </div>
+</dialog>
+
+<!-- build.py puts these files inside livepy-web.html -->
+<script src="js/livepy.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/patches.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/midi.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/markdown.js"></script>
+<script src="js/roll.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/mixer.js"></script>
+<script src="js/library.js"></script>
+<script src="js/scripts.js"></script>
+<script src="js/midiout.js"></script>
+<script src="js/clock.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

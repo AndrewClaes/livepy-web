@@ -1,0 +1,289 @@
+{
+  "synth": {
+    "params": [
+      {"id": "engine", "name": "Engine", "group": "Source", "choices": ["Analog", "FM", "Organ", "Sampler"], "def": "Analog", "help": "what makes the tone: two oscillators, FM (bells, electric piano), drawbars, or a recording"},
+      {"id": "wave1", "name": "Wave 1", "group": "Source", "engine": "Analog", "choices": ["sine", "triangle", "saw", "square"], "def": "saw", "help": "shape of oscillator 1"},
+      {"id": "wave2", "name": "Wave 2", "group": "Source", "engine": "Analog", "choices": ["sine", "triangle", "saw", "square"], "def": "saw", "help": "shape of oscillator 2"},
+      {"id": "mix", "name": "Mix", "group": "Source", "engine": "Analog", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 64, "help": "0 = only oscillator 1, 64 = both, 127 = only oscillator 2"},
+      {"id": "pitch2", "name": "Pitch 2", "group": "Source", "engine": "Analog", "min": -24, "max": 24, "step": 1, "unit": "st", "def": 0, "help": "oscillator 2 up or down, in semitones"},
+      {"id": "detune", "name": "Detune", "group": "Source", "engine": "Analog", "min": 0, "max": 50, "unit": "ct", "def": 8, "help": "pulls the two oscillators apart, in cents: wider and livelier"},
+      {"id": "sub", "name": "Sub", "group": "Source", "engine": "Analog", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "a sine one octave lower"},
+      {"id": "noise", "name": "Noise", "group": "Source", "engine": "Analog", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "breath, hiss"},
+      {"id": "ratio", "name": "Ratio", "group": "Source", "engine": "FM", "min": 0.5, "max": 16, "step": 0.5, "def": 1, "help": "pitch of the modulator, as a multiple of the note: whole numbers sound tuned"},
+      {"id": "fm", "name": "Amount", "group": "Source", "engine": "FM", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 8}, "def": 17, "help": "how strongly it modulates: more = brighter"},
+      {"id": "fmtime", "name": "Fade", "group": "Source", "engine": "FM", "min": 0.02, "max": 5, "curve": "log", "unit": "s", "def": 0.5, "help": "how fast that brightness fades"},
+      {"id": "tine", "name": "Tine", "group": "Source", "engine": "FM", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 57, "help": "the short metal 'ting' at the start"},
+      {"id": "bar16", "name": "16 foot", "group": "Source", "engine": "Organ", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 57, "help": "drawbar: an octave lower"},
+      {"id": "bar8", "name": "8 foot", "group": "Source", "engine": "Organ", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 127, "help": "drawbar: the note itself"},
+      {"id": "bar4", "name": "4 foot", "group": "Source", "engine": "Organ", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 70, "help": "drawbar: an octave higher"},
+      {"id": "bar3", "name": "Quint", "group": "Source", "engine": "Organ", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 44, "help": "drawbar: an octave and a fifth higher"},
+      {"id": "bar2", "name": "2 foot", "group": "Source", "engine": "Organ", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 23, "help": "drawbar: two octaves higher"},
+      {"id": "folder", "name": "Folder", "group": "Source", "engine": "Sampler", "choices": ["Tones"], "open": true, "list": "folders", "def": "Tones", "help": "the folder of recordings: its files are numbered from 0. Load a folder or files, or drop them on this panel"},
+      {"id": "sample", "name": "Sample", "group": "Source", "engine": "Sampler", "min": 0, "max": 127, "step": 1, "wrap": true, "def": 0, "help": "which file of the folder, from 0 (numbers wrap around): midi2.sound(sample=3)"},
+      {"id": "root", "name": "Root", "group": "Source", "engine": "Sampler", "min": 24, "max": 96, "step": 1, "def": 60, "help": "the note at which the recording plays at its own pitch (60 = C4)"},
+      {"id": "start", "name": "Start", "group": "Source", "engine": "Sampler", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 0.99}, "def": 0, "help": "where in the recording it starts: 0 = the beginning, 64 = halfway"},
+      {"id": "loop", "name": "Loop", "group": "Source", "engine": "Sampler", "choices": ["Off", "On"], "def": "Off", "help": "On = it repeats from Start to the end while the note is held"},
+      {"id": "hp", "was": "hpcut", "name": "High-pass", "group": "Filter", "min": 0, "max": 127, "step": 1, "real": {"min": 20, "max": 20000, "curve": "log", "unit": "Hz"}, "def": 0, "help": "high-pass filter: takes away the low end. 0 = open, higher = thinner"},
+      {"id": "lp", "was": "cutoff", "name": "Low-pass", "group": "Filter", "min": 0, "max": 127, "step": 1, "real": {"min": 20, "max": 20000, "curve": "log", "unit": "Hz"}, "def": 97, "help": "low-pass filter: takes away the high end. 127 = open, lower = darker"},
+      {"id": "reso", "name": "Reso", "group": "Filter", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 24, "unit": "dB"}, "def": 5, "help": "resonance: a peak where the low-pass cuts. Higher = more nasal, whistling"},
+      {"id": "follow", "name": "Follow", "group": "Filter", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 127, "help": "0 = the low-pass stays where it is, 127 = it moves along with the pitch of the note (measured from C4)"},
+      {"id": "env", "name": "Amount", "group": "Filter envelope", "min": -5, "max": 6, "unit": "oct", "def": 0, "help": "how far the filter envelope moves the low-pass, in octaves (minus: down)"},
+      {"id": "fattack", "name": "Attack", "group": "Filter envelope", "min": 0.001, "max": 4, "curve": "log", "unit": "s", "def": 0.001, "help": "how long the filter takes to open"},
+      {"id": "envtime", "name": "Decay", "group": "Filter envelope", "min": 0.01, "max": 4, "curve": "log", "unit": "s", "def": 0.2, "help": "how long the filter takes to fall to its sustain"},
+      {"id": "fsustain", "name": "Sustain", "group": "Filter envelope", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "where the filter stays while the note is held: 0 = back at Low-pass, 127 = fully open by Amount"},
+      {"id": "frelease", "name": "Release", "group": "Filter envelope", "min": 0.02, "max": 8, "curve": "log", "unit": "s", "def": 0.2, "help": "how long the filter takes to close after the note"},
+      {"id": "attack", "name": "Attack", "group": "Amp envelope", "min": 0.001, "max": 4, "curve": "log", "unit": "s", "def": 0.005, "help": "time to full volume"},
+      {"id": "decay", "name": "Decay", "group": "Amp envelope", "min": 0.02, "max": 8, "curve": "log", "unit": "s", "def": 0.4, "help": "time to fall to the sustain level"},
+      {"id": "sustain", "name": "Sustain", "group": "Amp envelope", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 89, "help": "volume while the note is held"},
+      {"id": "release", "name": "Release", "group": "Amp envelope", "min": 0.02, "max": 8, "curve": "log", "unit": "s", "def": 0.2, "help": "how long it rings on after the note"},
+      {"id": "drive", "name": "Drive", "group": "Grit", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "saturation: warmer, then dirtier"},
+      {"id": "crush", "name": "Crush", "group": "Grit", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "fewer bits: lo-fi crunch. 0 = off, 127 = 3 bits"},
+      {"id": "chorus", "name": "Chorus", "group": "Chorus", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "how much chorus: a wider, moving sound. 0 = off"},
+      {"id": "crate", "name": "Rate", "group": "Chorus", "min": 0.05, "max": 6, "curve": "log", "unit": "Hz", "def": 0.6, "help": "how fast the chorus moves"},
+      {"id": "cdepth", "name": "Depth", "group": "Chorus", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 64, "help": "how far the chorus moves: more = more wobble"},
+      {"id": "vibrato", "name": "Vibrato", "group": "Vibrato", "min": 0, "max": 100, "unit": "ct", "def": 0, "help": "depth in cents; it comes in slowly"},
+      {"id": "vibspeed", "name": "Speed", "group": "Vibrato", "min": 0.1, "max": 12, "unit": "Hz", "def": 5.2, "help": "vibrato speed"},
+      {"id": "level", "name": "Level", "group": "Mix", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 76, "help": "volume of this output"},
+      {"id": "pan", "name": "Pan", "group": "Mix", "min": -1, "max": 1, "def": 0, "help": "-1 = left, 1 = right"},
+      {"id": "delay", "name": "To delay", "group": "Mix", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "how much goes to the delay"},
+      {"id": "reverb", "name": "To reverb", "group": "Mix", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 25, "help": "how much goes to the reverb"}
+    ],
+    "presets": {
+      "Electric piano": {"engine": "FM", "lp": 127, "attack": 0.004, "decay": 3, "sustain": 0, "release": 0.25, "level": 72, "reverb": 20},
+      "Glass bells": {"engine": "FM", "ratio": 3.5, "fm": 29, "fmtime": 1.2, "tine": 25, "lp": 127, "attack": 0.002, "decay": 4, "sustain": 0, "release": 2.2, "level": 60, "delay": 25, "reverb": 51},
+      "Organ": {"engine": "Organ", "lp": 96, "attack": 0.012, "decay": 0.1, "sustain": 127, "release": 0.09, "level": 56, "reverb": 38},
+      "Warm pad": {"mix": 64, "detune": 9, "sub": 64, "lp": 80, "reso": 3, "env": -1, "envtime": 1.2, "attack": 0.35, "decay": 1, "sustain": 102, "release": 1.1, "level": 58, "reverb": 57},
+      "Strings": {"mix": 64, "detune": 7, "lp": 77, "reso": 4, "env": -0.3, "envtime": 0.3, "attack": 0.09, "decay": 0.6, "sustain": 102, "release": 0.3, "vibrato": 7, "level": 79, "reverb": 48},
+      "Brass": {"mix": 51, "detune": 5, "lp": 70, "reso": 5, "env": 1.6, "envtime": 0.35, "attack": 0.045, "decay": 0.4, "sustain": 95, "release": 0.15, "vibrato": 4, "vibspeed": 4.8, "level": 90, "reverb": 32},
+      "Flute": {"wave1": "sine", "wave2": "triangle", "mix": 44, "detune": 2, "noise": 8, "lp": 89, "reso": 0, "attack": 0.06, "decay": 0.3, "sustain": 108, "release": 0.14, "vibrato": 12, "vibspeed": 5, "level": 53, "reverb": 44},
+      "Lead": {"wave1": "square", "wave2": "saw", "mix": 64, "detune": 6, "lp": 73, "reso": 13, "env": 1.2, "envtime": 0.25, "attack": 0.008, "decay": 0.3, "sustain": 76, "release": 0.22, "vibrato": 5, "level": 79, "delay": 23, "reverb": 33},
+      "Pluck": {"wave1": "triangle", "wave2": "saw", "mix": 30, "detune": 4, "lp": 56, "reso": 8, "env": 2.9, "envtime": 0.18, "attack": 0.002, "decay": 0.35, "sustain": 0, "release": 0.2, "level": 81, "delay": 19, "reverb": 36},
+      "Bass": {"wave1": "saw", "wave2": "square", "mix": 38, "detune": 3, "sub": 0, "lp": 70, "reso": 16, "env": 2, "envtime": 0.12, "attack": 0.004, "decay": 0.25, "sustain": 83, "release": 0.09, "level": 118, "reverb": 4},
+      "Sub bass": {"wave1": "sine", "wave2": "triangle", "mix": 32, "detune": 0, "lp": 59, "reso": 0, "follow": 64, "attack": 0.006, "decay": 0.5, "sustain": 108, "release": 0.1, "level": 80, "reverb": 0},
+      "Sampled string": {"engine": "Sampler", "folder": "Tones", "sample": 0, "lp": 127, "attack": 0.002, "decay": 3, "sustain": 0, "release": 0.4, "level": 64, "reverb": 32},
+      "Sampled bell": {"engine": "Sampler", "folder": "Tones", "sample": 1, "lp": 127, "attack": 0.002, "decay": 6, "sustain": 0, "release": 2, "level": 64, "delay": 15, "reverb": 51},
+      "Choir": {"engine": "Sampler", "folder": "Tones", "sample": 2, "loop": "On", "lp": 105, "attack": 0.25, "decay": 1, "sustain": 114, "release": 0.8, "vibrato": 6, "vibspeed": 4.6, "level": 57, "reverb": 57},
+      "Acid bass": {"wave1": "saw", "wave2": "square", "mix": 0, "detune": 0, "lp": 56, "reso": 85, "env": 3, "envtime": 0.14, "follow": 38, "attack": 0.002, "decay": 0.3, "sustain": 51, "release": 0.06, "level": 114, "delay": 15, "reverb": 6},
+      "Juno pad": {"wave1": "saw", "wave2": "saw", "mix": 64, "detune": 6, "lp": 78, "reso": 11, "env": 1.2, "fattack": 0.6, "envtime": 1.5, "fsustain": 51, "frelease": 1.2, "attack": 0.4, "decay": 1, "sustain": 102, "release": 1.2, "chorus": 89, "crate": 0.5, "cdepth": 76, "level": 64, "reverb": 38},
+      "Filter sweep": {"wave1": "saw", "wave2": "square", "mix": 51, "lp": 50, "reso": 42, "env": 4, "fattack": 1.5, "envtime": 2, "fsustain": 76, "frelease": 1, "attack": 0.05, "sustain": 114, "release": 0.8, "level": 64, "reverb": 32, "delay": 19},
+      "Dirty bass": {"wave1": "saw", "wave2": "square", "mix": 38, "sub": 64, "hp": 13, "lp": 70, "reso": 32, "env": 2.5, "envtime": 0.18, "fsustain": 13, "attack": 0.002, "decay": 0.3, "sustain": 76, "release": 0.08, "drive": 76, "crush": 32, "level": 53, "reverb": 0},
+      "Chorus keys": {"engine": "FM", "ratio": 1, "fm": 22, "fmtime": 0.6, "tine": 64, "lp": 102, "attack": 0.003, "decay": 1.2, "sustain": 44, "release": 0.4, "chorus": 70, "crate": 0.8, "cdepth": 57, "level": 64, "reverb": 32},
+      "Thin lead": {"wave1": "square", "wave2": "saw", "mix": 76, "hp": 63, "lp": 95, "reso": 21, "env": 1.5, "envtime": 0.3, "fsustain": 38, "attack": 0.01, "sustain": 102, "release": 0.2, "chorus": 38, "delay": 32, "level": 64}
+    }
+  },
+  "drums": {
+    "drums": [
+      {"id": "bd", "name": "Kick", "notes": [35, 36]},
+      {"id": "sn", "name": "Snare", "notes": [38, 40]},
+      {"id": "rim", "name": "Rim", "notes": [37]},
+      {"id": "cp", "name": "Clap", "notes": [39]},
+      {"id": "hh", "name": "Hat", "notes": [42, 44]},
+      {"id": "oh", "name": "Open hat", "notes": [46]},
+      {"id": "tom", "name": "Toms", "notes": [41, 43, 45, 47, 48, 50]},
+      {"id": "cy", "name": "Cymbal", "notes": [49, 52, 55, 57]},
+      {"id": "ride", "name": "Ride", "notes": [51, 53, 59]},
+      {"id": "perc", "name": "Other", "notes": []}
+    ],
+    "params": [
+      {"id": "folder", "name": "Folder", "group": "Sound", "choices": ["synth", "Tones"], "open": true, "list": "folders", "def": "synth", "help": "synth, or a folder of recordings. kit(folder=\"My kit\") gives every drum its own number in that folder"},
+      {"id": "sample", "name": "Sample", "group": "Sound", "min": 0, "max": 127, "step": 1, "wrap": true, "def": 0, "defs": {"bd": 0, "sn": 1, "hh": 2, "oh": 3, "cp": 4, "rim": 5, "tom": 6, "perc": 8, "ride": 10, "cy": 14}, "sampledOnly": true, "help": "which file of the folder, from 0: kit(\"bd\", sample=3)"},
+      {"id": "tune", "name": "Tune", "group": "Sound", "min": -24, "max": 24, "unit": "st", "def": 0, "help": "higher or lower, in semitones"},
+      {"id": "decay", "name": "Decay", "group": "Sound", "min": 0.02, "max": 4, "curve": "log", "unit": "s", "def": 0.2, "help": "how long it rings"},
+      {"id": "punch", "name": "Punch", "group": "Sound", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 64, "only": ["bd", "sn", "tom", "perc"], "synthOnly": true, "help": "how far the pitch falls at the start"},
+      {"id": "snap", "name": "Snap", "group": "Sound", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 64, "only": ["bd", "sn", "tom", "cp", "ride"], "synthOnly": true, "help": "the noisy part: click, snares, spread of the claps"},
+      {"id": "tone", "name": "Tone", "group": "Sound", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 64, "help": "0 = dark, 127 = bright"},
+      {"id": "level", "name": "Level", "group": "Mix", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 89, "help": "volume of this drum"},
+      {"id": "pan", "name": "Pan", "group": "Mix", "min": -1, "max": 1, "def": 0, "help": "-1 = left, 1 = right"},
+      {"id": "delay", "name": "To delay", "group": "Mix", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "how much goes to the delay"},
+      {"id": "reverb", "name": "To reverb", "group": "Mix", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 11, "help": "how much goes to the reverb"}
+    ],
+    "kit": [
+      {"id": "hp", "name": "High-pass", "group": "Kit filter", "min": 0, "max": 127, "step": 1, "real": {"min": 20, "max": 20000, "curve": "log", "unit": "Hz"}, "def": 0, "help": "high-pass filter for the whole kit: takes away the low end. 0 = open, higher = thinner"},
+      {"id": "lp", "name": "Low-pass", "group": "Kit filter", "min": 0, "max": 127, "step": 1, "real": {"min": 20, "max": 20000, "curve": "log", "unit": "Hz"}, "def": 127, "help": "low-pass filter for the whole kit: takes away the high end. 127 = open, lower = darker"},
+      {"id": "reso", "name": "Reso", "group": "Kit filter", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 24, "unit": "dB"}, "def": 4, "help": "resonance of the kit's low-pass: a peak where it cuts"},
+      {"id": "drive", "name": "Drive", "group": "Kit grit", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "saturation of the whole kit together: warmer, then dirtier"},
+      {"id": "crush", "name": "Crush", "group": "Kit grit", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "fewer bits for the whole kit: lo-fi crunch. 0 = off, 127 = 3 bits"}
+    ],
+    "presets": {
+      "Classic kit": {"bd.decay": 0.42, "sn.decay": 0.19, "rim.decay": 0.045, "cp.level": 108, "cp.decay": 0.17, "hh.decay": 0.055, "oh.decay": 0.42, "tom.decay": 0.32, "cy.decay": 1.6, "ride.decay": 0.55, "perc.decay": 0.06, "hh.pan": 0.12, "oh.pan": 0.12, "ride.pan": -0.2, "bd.reverb": 3},
+      "Boom kit": {"bd.tune": -3, "bd.decay": 1.3, "bd.punch": 44, "bd.snap": 25, "bd.tone": 51, "bd.reverb": 3, "sn.tune": -2, "sn.decay": 0.28, "sn.snap": 76, "sn.reverb": 25, "rim.decay": 0.05, "cp.level": 108, "cp.decay": 0.3, "cp.reverb": 32, "hh.decay": 0.04, "hh.tone": 89, "hh.pan": 0.12, "oh.decay": 0.6, "oh.tone": 83, "oh.pan": 0.12, "tom.tune": -4, "tom.decay": 0.7, "cy.decay": 2, "ride.decay": 0.7, "perc.decay": 0.1},
+      "Tight kit": {"bd.tune": 3, "bd.decay": 0.2, "bd.punch": 95, "bd.snap": 95, "bd.tone": 83, "bd.reverb": 0, "sn.tune": 4, "sn.decay": 0.1, "sn.snap": 57, "sn.tone": 83, "sn.reverb": 4, "rim.decay": 0.03, "cp.level": 108, "cp.decay": 0.09, "cp.reverb": 5, "hh.decay": 0.025, "hh.pan": 0.15, "oh.decay": 0.16, "oh.pan": 0.15, "tom.decay": 0.16, "tom.punch": 89, "cy.decay": 0.7, "ride.decay": 0.3, "perc.decay": 0.04},
+      "Dust kit": {"bd.tune": -1, "bd.decay": 0.3, "bd.snap": 89, "bd.tone": 32, "sn.tune": -4, "sn.decay": 0.16, "sn.snap": 95, "sn.tone": 32, "sn.reverb": 19, "rim.decay": 0.06, "rim.tone": 38, "rim.delay": 32, "cp.level": 108, "cp.decay": 0.14, "cp.tone": 38, "hh.tune": -6, "hh.decay": 0.045, "hh.tone": 32, "hh.pan": 0.2, "oh.tune": -6, "oh.decay": 0.3, "oh.tone": 32, "oh.pan": 0.2, "tom.decay": 0.25, "tom.tone": 38, "cy.decay": 1.1, "cy.tone": 25, "ride.decay": 0.4, "ride.tone": 38, "perc.decay": 0.07, "perc.delay": 38}
+    }
+  },
+  "delay": {
+    "params": [
+      {"id": "time", "name": "Time", "group": "Echo", "steps": [0.03125, 0.041666666666666664, 0.0625, 0.08333333333333333, 0.09375, 0.125, 0.16666666666666666, 0.1875, 0.25, 0.3333333333333333, 0.375, 0.5, 0.75, 1], "labels": ["1/32", "1/24", "1/16", "1/12", "3/32", "1/8", "1/6", "3/16", "1/4", "1/3", "3/8", "1/2", "3/4", "1"], "min": 0.002, "max": 2, "def": 0.1875, "help": "time between echoes as a note length, so it follows the tempo (1/12 and 1/6 are triplets)"},
+      {"id": "ratio", "name": "Right time", "group": "Echo", "steps": [0.5, 0.6666666666666666, 0.75, 1, 1.3333333333333333, 1.5, 2], "labels": ["×1/2", "×2/3", "×3/4", "×1", "×4/3", "×3/2", "×2"], "min": 0.25, "max": 2, "def": 1, "help": "the right side's time, as a part of Time: with Cross the echoes fall in a pattern"},
+      {"id": "feedback", "name": "Feedback", "group": "Echo", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 0.98}, "def": 58, "help": "how much each echo repeats"},
+      {"id": "cross", "name": "Cross", "group": "Echo", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 89, "help": "how much of each echo crosses to the other side: 0 = each side repeats itself, 127 = left and right take turns"},
+      {"id": "pingpong", "name": "Ping-pong", "group": "Echo", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 89, "help": "how much the first echo starts on one side: 0 = on both, 127 = only on the left"},
+      {"id": "width", "name": "Width", "group": "Echo", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 89, "help": "how far apart the two sides are: 0 = both in the middle, 127 = hard left and right"},
+      {"id": "wobble", "name": "Wow", "group": "Tape", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 10, "help": "slow pitch drift, like a stretched tape"},
+      {"id": "flutter", "name": "Flutter", "group": "Tape", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "fast pitch flicker, like a worn tape machine"},
+      {"id": "drive", "name": "Saturation", "group": "Tape", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "tape saturation inside the loop: echoes get warmer and denser as they repeat. 0 = clean"},
+      {"id": "slide", "name": "Slide", "group": "Tape", "min": 0.005, "max": 2, "curve": "log", "unit": "s", "def": 0.04, "help": "how slowly a new Time arrives: long = the pitch sweeps, like a tape machine changing speed"},
+      {"id": "pitch", "name": "Pitch", "group": "Pitch", "min": -12, "max": 12, "step": 1, "unit": "st", "def": 0, "help": "every repeat goes up or down this many semitones (with Amount): 12 = an octave up, shimmer"},
+      {"id": "shift", "name": "Amount", "group": "Pitch", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "how much of the feedback goes through the pitch shifter: 0 = off, 127 = every repeat is shifted"},
+      {"id": "hp", "was": "lowcut", "name": "High-pass", "group": "Colour", "min": 0, "max": 127, "step": 1, "real": {"min": 20, "max": 20000, "curve": "log", "unit": "Hz"}, "def": 40, "help": "high-pass filter: takes away the low end. 0 = open, higher = thinner. It is inside the loop: every repeat gets a little thinner too"},
+      {"id": "lp", "was": "tone", "name": "Low-pass", "group": "Colour", "min": 0, "max": 127, "step": 1, "real": {"min": 20, "max": 20000, "curve": "log", "unit": "Hz"}, "def": 98, "help": "low-pass filter: takes away the high end. 127 = open, lower = darker. It is inside the loop: every repeat gets a little darker too"},
+      {"id": "reverb", "name": "To reverb", "group": "Mix", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 19, "help": "echoes into the reverb"},
+      {"id": "level", "name": "Level", "group": "Mix", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 89, "help": "volume of the echoes"}
+    ],
+    "presets": {
+      "Dotted echo": {},
+      "Slapback": {"time": 0.0625, "feedback": 16, "pingpong": 25, "cross": 25, "width": 25, "lp": 105, "reverb": 6},
+      "Dub echo": {"time": 0.1875, "feedback": 101, "pingpong": 64, "cross": 64, "width": 64, "wobble": 44, "drive": 44, "slide": 0.3, "lp": 82, "hp": 51, "reverb": 44},
+      "Tape echo": {"time": 0.1875, "feedback": 78, "pingpong": 0, "cross": 19, "width": 38, "wobble": 57, "flutter": 44, "drive": 76, "slide": 0.5, "lp": 89, "hp": 46, "reverb": 19},
+      "Triplets": {"time": 0.08333333333333333, "feedback": 71, "pingpong": 127, "cross": 127, "width": 127, "lp": 102},
+      "Cross rhythm": {"time": 0.25, "ratio": 0.75, "feedback": 71, "pingpong": 64, "cross": 127, "width": 127, "lp": 105},
+      "Long canon": {"time": 0.5, "feedback": 45, "pingpong": 114, "cross": 114, "width": 114, "wobble": 0, "lp": 112, "reverb": 32},
+      "Shimmer": {"time": 0.25, "feedback": 80, "cross": 89, "pitch": 12, "shift": 89, "lp": 112, "hp": 55, "reverb": 89},
+      "Fifths": {"time": 0.1875, "feedback": 71, "cross": 102, "pitch": 7, "shift": 76, "lp": 105, "reverb": 38},
+      "Down spiral": {"time": 0.125, "feedback": 91, "cross": 64, "pitch": -5, "shift": 127, "drive": 38, "lp": 95, "reverb": 38}
+    }
+  },
+  "reverb": {
+    "params": [
+      {"id": "ir", "name": "Space", "group": "Impulse response", "choices": ["Room", "Hall", "Plate", "Reverse", "Dust"], "open": true, "list": "irs", "def": "Hall", "help": "the impulse response: one of these, or your own recording"},
+      {"id": "decay", "name": "Decay", "group": "Impulse response", "min": 0.1, "max": 12, "curve": "log", "unit": "s", "def": 2.4, "help": "how long it rings. A loaded IR only gets shorter, never longer"},
+      {"id": "size", "name": "Size", "group": "Impulse response", "min": 0.25, "max": 4, "curve": "log", "unit": "x", "def": 1, "help": "stretches the space: small and bright, or huge and dark"},
+      {"id": "width", "name": "Width", "group": "Impulse response", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 127, "help": "0 = mono, 127 = wide"},
+      {"id": "predelay", "name": "Pre-delay", "group": "Colour", "min": 0, "max": 0.3, "unit": "s", "def": 0.012, "help": "silence before the reverb starts"},
+      {"id": "hp", "was": "lowcut", "name": "High-pass", "group": "Colour", "min": 0, "max": 127, "step": 1, "real": {"min": 20, "max": 20000, "curve": "log", "unit": "Hz"}, "def": 33, "help": "high-pass filter: takes away the low end. 0 = open, higher = thinner"},
+      {"id": "lp", "was": "tone", "name": "Low-pass", "group": "Colour", "min": 0, "max": 127, "step": 1, "real": {"min": 20, "max": 20000, "curve": "log", "unit": "Hz"}, "def": 112, "help": "low-pass filter: takes away the high end. 127 = open, lower = darker"},
+      {"id": "level", "name": "Level", "group": "Mix", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 89, "help": "volume of the reverb"}
+    ],
+    "presets": {
+      "Hall": {},
+      "Room": {"ir": "Room", "decay": 0.7, "size": 0.8, "predelay": 0.004, "lp": 108},
+      "Plate": {"ir": "Plate", "decay": 1.8, "predelay": 0, "lp": 118, "hp": 44},
+      "Cathedral": {"ir": "Hall", "decay": 7, "size": 1.8, "predelay": 0.04, "lp": 102, "hp": 38},
+      "Reverse": {"ir": "Reverse", "decay": 1.2, "predelay": 0, "lp": 110},
+      "Dust": {"ir": "Dust", "decay": 2.5, "predelay": 0, "lp": 120, "hp": 55}
+    }
+  },
+  "smp": {
+    "params": [
+      {"id": "folder", "name": "Folder", "group": "Samples", "choices": ["Tones"], "open": true, "list": "folders", "def": "Tones", "help": "the samples of one folder, numbered from 0 in order of file name. Load a folder, or drop one on this panel"},
+      {"id": "pitch", "name": "Pitch", "group": "Samples", "min": -24, "max": 24, "unit": "st", "def": 0, "help": "higher and faster, or lower and slower, in semitones. One hit: smp(3, pitch=7)"},
+      {"id": "start", "name": "Start", "group": "Samples", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 0.95}, "def": 0, "help": "where each sample starts: 0 = the beginning, 64 = halfway"},
+      {"id": "reverse", "name": "Reverse", "group": "Samples", "choices": ["Off", "On"], "def": "Off", "help": "On = every sample backwards. One hit: smp(3, reverse=True)"},
+      {"id": "attack", "name": "Attack", "group": "Envelope", "min": 0.001, "max": 1, "curve": "log", "unit": "s", "def": 0.001, "help": "fade-in: higher = softer starts"},
+      {"id": "decay", "name": "Decay", "group": "Envelope", "min": 0.02, "max": 8, "curve": "log", "unit": "s", "def": 8, "help": "how long a hit lasts at most: lower = tighter. smp(3, length=1/32) cuts one hit"},
+      {"id": "choke", "name": "Choke", "group": "Envelope", "choices": ["Off", "On"], "def": "Off", "help": "On = each hit stops the one before, like an open hi-hat"},
+      {"id": "hp", "was": "lowcut", "name": "High-pass", "group": "Filter", "min": 0, "max": 127, "step": 1, "real": {"min": 20, "max": 20000, "curve": "log", "unit": "Hz"}, "def": 0, "help": "high-pass filter: takes away the low end. 0 = open, higher = thinner"},
+      {"id": "lp", "was": "highcut", "name": "Low-pass", "group": "Filter", "min": 0, "max": 127, "step": 1, "real": {"min": 20, "max": 20000, "curve": "log", "unit": "Hz"}, "def": 127, "help": "low-pass filter: takes away the high end. 127 = open, lower = darker"},
+      {"id": "reso", "name": "Reso", "group": "Filter", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 24, "unit": "dB"}, "def": 4, "help": "resonance: a peak where the low-pass cuts. Higher = more nasal, whistling"},
+      {"id": "drive", "name": "Drive", "group": "Grit", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "saturation: warmer, then dirtier"},
+      {"id": "crush", "name": "Crush", "group": "Grit", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "fewer bits: lo-fi crunch. 0 = off, 127 = 3 bits"},
+      {"id": "grains", "name": "Grains", "group": "Grains", "choices": ["Off", "On"], "def": "Off", "help": "On = each sample plays as a cloud of tiny grains: stretched, sprayed, smeared"},
+      {"id": "size", "name": "Size", "group": "Grains", "if": ["grains", "On"], "min": 0.01, "max": 0.3, "curve": "log", "unit": "s", "def": 0.06, "help": "length of one grain: short = buzzy, long = smooth"},
+      {"id": "density", "name": "Density", "group": "Grains", "if": ["grains", "On"], "min": 4, "max": 120, "curve": "log", "unit": "/s", "def": 30, "help": "grains per second"},
+      {"id": "stretch", "name": "Stretch", "group": "Grains", "if": ["grains", "On"], "min": 0.25, "max": 16, "curve": "log", "unit": "x", "def": 4, "help": "how many times longer than the sample (below 1 = shorter), at the same pitch"},
+      {"id": "spray", "name": "Spray", "group": "Grains", "if": ["grains", "On"], "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 13, "help": "random jumps in where each grain comes from"},
+      {"id": "spread", "name": "Spread", "group": "Grains", "if": ["grains", "On"], "min": 0, "max": 12, "unit": "st", "def": 0, "help": "random pitch of each grain, up to this many semitones"},
+      {"id": "chorus", "name": "Chorus", "group": "Chorus", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "how much chorus: a wider, moving sound. 0 = off"},
+      {"id": "crate", "name": "Rate", "group": "Chorus", "min": 0.05, "max": 6, "curve": "log", "unit": "Hz", "def": 0.6, "help": "how fast the chorus moves"},
+      {"id": "cdepth", "name": "Depth", "group": "Chorus", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 64, "help": "how far the chorus moves: more = more wobble"},
+      {"id": "level", "name": "Level", "group": "Mix", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 102, "help": "volume of this sound (the mixer has its own volume too)"},
+      {"id": "pan", "name": "Pan", "group": "Mix", "min": -1, "max": 1, "def": 0, "help": "-1 = left, 1 = right"},
+      {"id": "delay", "name": "To delay", "group": "Mix", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "how much goes to the delay"},
+      {"id": "reverb", "name": "To reverb", "group": "Mix", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 6, "help": "how much goes to the reverb"}
+    ],
+    "presets": {
+      "Clean": {},
+      "Tight": {"decay": 0.12, "choke": "On"},
+      "Dusty": {"lp": 106, "drive": 38, "crush": 44, "reverb": 15},
+      "Stretched": {"grains": "On", "stretch": 6, "size": 0.08, "density": 40, "spray": 19, "reverb": 32},
+      "Shimmer": {"grains": "On", "stretch": 10, "size": 0.12, "density": 60, "spray": 51, "spread": 7, "level": 76, "delay": 25, "reverb": 64},
+      "Reverse swell": {"reverse": "On", "attack": 0.04, "reverb": 44}
+    }
+  },
+  "brk": {
+    "params": [
+      {"id": "folder", "name": "Folder", "group": "Loop", "choices": ["Loops", "Tones"], "open": true, "list": "folders", "def": "Loops", "help": "the folder of loops: its files are numbered from 0. Load a folder or files, or drop them on this panel"},
+      {"id": "loop", "name": "Loop", "group": "Loop", "min": 0, "max": 127, "step": 1, "wrap": true, "def": 0, "help": "which loop of the folder, from 0 (numbers wrap around): brk.sound(loop=bar // 8)"},
+      {"id": "slices", "name": "Slices", "group": "Loop", "min": 0, "max": 64, "step": 1, "zero": "auto", "def": 0, "help": "how many slices; auto = one per 16th note (Beats × 4), so brk(step) plays the loop straight. brk(0) is the first, numbers wrap around"},
+      {"id": "mode", "name": "Cut", "group": "Loop", "choices": ["Grid", "Transients"], "def": "Grid", "help": "Grid = equal slices; Transients = cut at the hits (the strongest ones, as many as Slices)"},
+      {"id": "beats", "name": "Beats", "group": "Loop", "min": 0, "max": 64, "step": 1, "zero": "auto", "def": 0, "help": "how long the loop is, in beats; auto = guessed from its length"},
+      {"id": "fit", "name": "Fit tempo", "group": "Loop", "choices": ["Off", "On"], "def": "On", "help": "On = the speed follows the tempo, so the slices fit the beat (the pitch moves with it)"},
+      {"id": "pitch", "name": "Pitch", "group": "Loop", "min": -24, "max": 24, "unit": "st", "def": 0, "help": "higher and faster, or lower and slower, in semitones. One slice: brk(4, pitch=-5)"},
+      {"id": "reverse", "name": "Reverse", "group": "Loop", "choices": ["Off", "On"], "def": "Off", "help": "On = every slice backwards. One slice: brk(4, reverse=True)"},
+      {"id": "attack", "name": "Attack", "group": "Envelope", "min": 0.001, "max": 0.1, "curve": "log", "unit": "s", "def": 0.001, "help": "fade-in of each slice: higher = softer attacks"},
+      {"id": "gate", "name": "Gate", "group": "Envelope", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 127, "help": "how much of each slice plays: lower = choppy. brk(4, length=1/32) cuts one slice"},
+      {"id": "choke", "name": "Choke", "group": "Envelope", "choices": ["Off", "On"], "def": "On", "help": "On = each slice stops the one before (the usual way for breaks)"},
+      {"id": "hp", "was": "lowcut", "name": "High-pass", "group": "Filter", "min": 0, "max": 127, "step": 1, "real": {"min": 20, "max": 20000, "curve": "log", "unit": "Hz"}, "def": 0, "help": "high-pass filter: takes away the low end. 0 = open, higher = thinner"},
+      {"id": "lp", "was": "highcut", "name": "Low-pass", "group": "Filter", "min": 0, "max": 127, "step": 1, "real": {"min": 20, "max": 20000, "curve": "log", "unit": "Hz"}, "def": 127, "help": "low-pass filter: takes away the high end. 127 = open, lower = darker"},
+      {"id": "reso", "name": "Reso", "group": "Filter", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 24, "unit": "dB"}, "def": 4, "help": "resonance: a peak where the low-pass cuts. Higher = more nasal, whistling"},
+      {"id": "drive", "name": "Drive", "group": "Grit", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "saturation: warmer, then dirtier"},
+      {"id": "crush", "name": "Crush", "group": "Grit", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "fewer bits: lo-fi crunch. 0 = off, 127 = 3 bits"},
+      {"id": "chorus", "name": "Chorus", "group": "Chorus", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "how much chorus: a wider, moving sound. 0 = off"},
+      {"id": "crate", "name": "Rate", "group": "Chorus", "min": 0.05, "max": 6, "curve": "log", "unit": "Hz", "def": 0.6, "help": "how fast the chorus moves"},
+      {"id": "cdepth", "name": "Depth", "group": "Chorus", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 64, "help": "how far the chorus moves: more = more wobble"},
+      {"id": "level", "name": "Level", "group": "Mix", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 102, "help": "volume of this sound (the mixer has its own volume too)"},
+      {"id": "pan", "name": "Pan", "group": "Mix", "min": -1, "max": 1, "def": 0, "help": "-1 = left, 1 = right"},
+      {"id": "delay", "name": "To delay", "group": "Mix", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "how much goes to the delay"},
+      {"id": "reverb", "name": "To reverb", "group": "Mix", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 6, "help": "how much goes to the reverb"}
+    ],
+    "presets": {
+      "Jungle": {},
+      "Transients": {"mode": "Transients"},
+      "Dusty break": {"lp": 108, "drive": 44, "crush": 51, "hp": 20},
+      "Choppy": {"gate": 57},
+      "Pitched down": {"pitch": -5, "lp": 112},
+      "Telephone": {"hp": 65, "lp": 93, "reso": 13, "drive": 64},
+      "Free speed": {"fit": "Off"}
+    }
+  },
+  "mixer": {
+    "tracks": [
+      {"id": "midi"},
+      {"id": "midi2"},
+      {"id": "midi3"},
+      {"id": "midi4"},
+      {"id": "drums"},
+      {"id": "smp"},
+      {"id": "brk"},
+      {"id": "midi5"},
+      {"id": "midi6"},
+      {"id": "midi7"},
+      {"id": "midi8"},
+      {"id": "delay"},
+      {"id": "reverb"},
+      {"id": "master"}
+    ],
+    "params": [
+      {"id": "volume", "name": "Volume", "group": "Mixer", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1.27}, "def": 100, "help": "volume of this track: 100 = 0 dB, 50 = -12 dB, 0 = silent, 127 = +4 dB"},
+      {"id": "mute", "name": "Mute", "group": "Mixer", "choices": ["Off", "On"], "def": "Off", "help": "On = silent"},
+      {"id": "solo", "name": "Solo", "group": "Mixer", "choices": ["Off", "On"], "def": "Off", "help": "On = only the soloed tracks play (and the effects)"},
+      {"id": "delay", "name": "To delay", "group": "Mixer", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "this track's send to the delay, after its volume (on top of the sends in its sound)"},
+      {"id": "reverb", "name": "To reverb", "group": "Mixer", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "this track's send to the reverb, after its volume (on top of the sends in its sound)"}
+    ],
+    "presets": {
+      "Flat": {}
+    }
+  },
+  "master": {
+    "params": [
+      {"id": "depth", "name": "Depth", "group": "OTT", "min": 0, "max": 127, "step": 1, "real": {"min": 0, "max": 1}, "def": 0, "help": "how much of the three-band compressor you hear, mixed with the dry sound. 0 = off"},
+      {"id": "time", "name": "Time", "group": "OTT", "min": 0.1, "max": 10, "curve": "log", "unit": "x", "def": 1, "help": "how fast it reacts: lower = snappier and louder, higher = smoother"},
+      {"id": "input", "name": "In", "group": "OTT", "min": -12, "max": 12, "unit": "dB", "def": 0, "help": "how hard it drives the compressor"},
+      {"id": "output", "name": "Out", "group": "OTT", "min": -12, "max": 12, "unit": "dB", "def": 0, "help": "the level after the compressor"},
+      {"id": "low", "name": "Low", "group": "Bands", "min": -12, "max": 12, "unit": "dB", "def": 0, "help": "the low band (below 88 Hz), after compression"},
+      {"id": "mid", "name": "Mid", "group": "Bands", "min": -12, "max": 12, "unit": "dB", "def": 0, "help": "the middle band, after compression"},
+      {"id": "high", "name": "High", "group": "Bands", "min": -12, "max": 12, "unit": "dB", "def": 0, "help": "the high band (above 2.5 kHz), after compression"},
+      {"id": "limiter", "name": "Limiter", "group": "Limiter", "choices": ["Off", "On"], "def": "On", "help": "On = keeps the peaks down at the end, so nothing clips"},
+      {"id": "threshold", "name": "Threshold", "group": "Limiter", "min": -30, "max": 0, "unit": "dB", "def": -10, "help": "where the limiter starts: lower = louder and flatter"},
+      {"id": "lrelease", "name": "Release", "group": "Limiter", "min": 0.02, "max": 1, "curve": "log", "unit": "s", "def": 0.15, "help": "how fast the limiter lets go"}
+    ],
+    "presets": {
+      "Clean": {},
+      "Glue": {"depth": 32, "time": 2},
+      "OTT": {"depth": 76},
+      "Smash": {"depth": 127, "time": 0.4, "input": 3, "threshold": -14},
+      "Bright": {"depth": 51, "high": 3, "low": -1},
+      "No limiter": {"limiter": "Off"}
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "README.md": true,
+  "cheatsheet.md": true,
+  "livecode.md": "save with Ctrl+S (Mac: Cmd+S). Your scripts and the examples are in Open, top right. Choose MIDI ports in the mixer; `log()` and `print()` write in the Log, bottom right.",
+  "functions.md": "add MIDI files for `learn()` and `midifile()` in the Library, under the mixer. The note input for `key(\"follow\")` is under the mixer too. There is no terminal screen: messages are in the Log.",
+  "counterpoint.md": true,
+  "clock.md": "open the clock with the button next to the tempo (key c): Internal, MIDI sync or Step advance. Ableton Link, the terminal screen (TUI) and the timing measurements below are only for the desktop version.",
+  "reloader.md": "save with Ctrl+S (Mac: Cmd+S). The same checks run, and the messages are under the code and in the Log. The CODE panel and the key l are only in the desktop version.",
+  "main.md": false,
+  "tui.md": false,
+  "midi_io.md": false,
+  "developer-guide.md": false
+}
