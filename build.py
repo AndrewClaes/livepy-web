@@ -80,14 +80,16 @@ def find_livepy(given):
     if not given:
         if REMEMBERED.exists():
             places.append(Path(text(REMEMBERED).strip()))
-        places += [HERE.parent, HERE.parent / "LivePy", HERE.parent.parent / "LivePy"]
+        places += [HERE.parent, HERE.parent / "LivePy", HERE.parent.parent / "LivePy",
+                   HERE / "livepy-engine"]            # made by tools/unpack_engine.py
     for place in places:
         if (place / "core" / "api.py").exists() and (place / "functions.py").exists():
             if given:
                 REMEMBERED.write_text(str(place.resolve()), encoding="utf-8")
             return place.resolve()
     raise Problem(f"No LivePy in {places[0]}" if given else
-                  "Where is LivePy? Say it once: python3 build.py /path/to/LivePy")
+                  "Where is LivePy? Say it once: python3 build.py /path/to/LivePy\n"
+                  "No LivePy folder? python3 tools/unpack_engine.py takes its engine out of livepy-web.html")
 
 
 # ----------------------------------------------------------------------
@@ -97,7 +99,7 @@ DESKTOP_WORDS = ["TUI", "terminal", "main.py", "settings.json", "Ableton Link", 
 
 
 def ask(question):
-    """Yes or no, from the person at the keyboard. None when nobody is there (a script, Claude Code)."""
+    """Yes or no, from the person at the keyboard. None when nobody is there (a script)."""
     if not sys.stdin.isatty():
         return None
     try:
@@ -123,6 +125,8 @@ def web_copy(doc, applies):
 
 
 def update_docs(livepy):
+    if not (livepy / "docs").is_dir():          # only the engine (tools/unpack_engine.py): keep the copies
+        return
     applies = json.loads(text(WEB_DOCS))
     before = dict(applies)
     docs = sorted((livepy / "docs").glob("*.md"))

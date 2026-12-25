@@ -60,6 +60,7 @@ Your scripts, sounds and samples stay in your browser. Nothing is sent to a serv
 - [Clock and sync](docs/clock.md)
 - [Canons and counterpoint](docs/counterpoint.md)
 - [Developing](DEVELOPING.md): how the page is built, and what each file does
+- [AGENTS.md](AGENTS.md): a handoff file for AI models that work on this code. It's written for them, not for people
 
 ## About
 
@@ -69,6 +70,9 @@ software, with a terminal interface and Ableton Link. More on
 [andrewclaes.net/livepy.html](https://andrewclaes.net/livepy.html).
 
 LivePy is a part of Creative Data Console DOI: [10.5281/zenodo.25634791](https://doi.org/10.5281/zenodo.25634791).
+
+This software is carefully coded with the assistance of Claude (model: Claude Opus 5.6), made by
+[Anthropic](https://www.anthropic.com).
 
 ## License
 

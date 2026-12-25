@@ -14,9 +14,13 @@ from pathlib import Path
 
 WEB = Path(__file__).resolve().parent.parent
 folder = Path(tempfile.mkdtemp(prefix="livepy-seq-"))
-shutil.copytree(WEB.parent / "core", folder / "core")
-shutil.copytree(WEB.parent / "extensions", folder / "extensions")
-shutil.copy(WEB.parent / "functions.py", folder)
+sys.path.insert(0, str(WEB))
+from build import find_livepy  # noqa: E402
+
+LIVEPY = find_livepy(None)
+shutil.copytree(LIVEPY / "core", folder / "core")
+shutil.copytree(LIVEPY / "extensions", folder / "extensions")
+shutil.copy(LIVEPY / "functions.py", folder)
 for name in ("adapter.py", "web.py", "sounds.json"):
     shutil.copy(WEB / "py" / name, folder)
 os.environ["LIVEPY_FOLDER"] = str(folder)

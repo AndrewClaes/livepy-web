@@ -7,7 +7,8 @@ The page runs LivePy's own `core/`, `functions.py` and extensions, unchanged, wi
 to WebAssembly), plus built-in sounds and effects. To put it online, upload `livepy-web.html`: one file,
 nothing needed on the server.
 
-`build.py` needs the main LivePy folder, which is not in the public repository.
+`build.py` needs LivePy's engine. In a clone of the public repository, take it out of the page first:
+`python3 tools/unpack_engine.py`, then `python3 build.py --no-commit`.
 
 ## Keeping the web version up to date
 
@@ -33,7 +34,7 @@ answer for each: `true`, `false` (desktop only), or a note to put on top of the 
 Don't edit the copies here: edit LivePy's docs and build. `sample_credits.md` is only for the web.
 
 **Git:** this folder is part of LivePy's repository, there is no separate one. A build commits this folder
-(`--no-commit`: not), and Claude Code commits everything at the end of each turn (`../.claude/settings.json`).
+(`--no-commit`: not).
 
 Before it writes the page, the script plays 8 bars of every piece the way a browser would. If one fails
 you see why, and the old page stays.
@@ -156,10 +157,9 @@ LivePy itself knows nothing about these. They live in this folder:
 | `js/sync.js` | MIDI sync: measures the master's clock, keeps LivePy's pulses on its grid |
 | `js/clock.js` | the Clock window: Internal, MIDI sync, Step advance |
 | `tools/arrange.py` (+ `arrange.html`) | arrange the knobs and boxes of the sound editors with the mouse: `python3 tools/arrange.py`, drag, Save, build |
+| `tools/unpack_engine.py` | takes LivePy's engine out of `livepy-web.html`, to build without the LivePy folder |
 | `tools/sounds_json.py` | reads and writes `py/sounds.json` in its one-line-per-parameter layout |
 | `tests/` | browser tests (Playwright) and offline audio checks: see `tests/README.md` |
-| `publish.py` | puts this folder on GitHub: `python3 publish.py "What changed"` builds, shows what changes, asks, pushes. Only this folder, one commit each time (`--setup` once, `--dry-run` to look) |
-| `HANDOVER.md`, `CLAUDE.md` | for whoever (or whatever) works on this next: how it all fits together (not on GitHub) |
 
 Adding a parameter: one line in `py/sounds.json`, and its effect in `js/sound.js`.
 

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+# made by build.py and tools/unpack_engine.py, or only about this computer
+js/livepy.js
+.livepy-folder
+livepy-engine/
